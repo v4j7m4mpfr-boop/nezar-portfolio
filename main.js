@@ -29,9 +29,11 @@ function artMarkup(p){
 function openProject(p,trigger){
  if(!p)return;
  activeTrigger=trigger||document.activeElement;
- const live=p.live ? '<a class="modal-visit" href="'+escapeHTML(p.live)+'" target="_blank" rel="noopener"><span>VISIT LIVE WEBSITE</span><i>↗</i></a>' : '<div class="modal-visit disabled"><span>WEBSITE PREVIEW NOT AVAILABLE YET</span><i>—</i></div>';
- modalPanel.innerHTML='<div class="modal-visual">'+artMarkup(p)+'</div><div class="modal-copy"><div class="modal-head"><div><span class="micro-label">PROJECT / CASE STUDY</span><h2>'+escapeHTML(p.title)+'</h2></div><button class="modal-close" type="button" aria-label="Close case study">×</button></div><p class="modal-summary">'+escapeHTML(p.summary)+'</p><div class="modal-tags">'+(p.tags||[]).map(t=>'<span>'+escapeHTML(t)+'</span>').join("")+'</div><p class="modal-note">'+escapeHTML(p.note||"")+'</p>'+live+'</div>';
- modal.setAttribute("aria-label",p.title+" project case study");modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");$(".modal-close",modalPanel).focus();
+ const summary=lang==="ar"?(p.summaryAr||p.summary):p.summary;
+ const note=lang==="ar"?(p.noteAr||p.note):p.note;
+ const live=p.live ? '<a class="modal-visit" href="'+escapeHTML(p.live)+'" target="_blank" rel="noopener"><span>'+(lang==="ar"?"زيارة الموقع":"VISIT LIVE WEBSITE")+'</span><i>↗</i></a>' : '<div class="modal-visit disabled"><span>'+(lang==="ar"?"المعاينة غير متاحة حاليًا":"WEBSITE PREVIEW NOT AVAILABLE YET")+'</span><i>—</i></div>';
+ modalPanel.innerHTML='<div class="modal-visual">'+artMarkup(p)+'</div><div class="modal-copy"><div class="modal-head"><div><span class="micro-label">'+(lang==="ar"?"المشروع / دراسة حالة":"PROJECT / CASE STUDY")+'</span><h2>'+escapeHTML(p.title)+'</h2></div><button class="modal-close" type="button" aria-label="'+(lang==="ar"?"إغلاق":"Close case study")+'">×</button></div><p class="modal-summary">'+escapeHTML(summary||"")+'</p><div class="modal-tags">'+(p.tags||[]).map(t=>'<span>'+escapeHTML(t)+'</span>').join("")+'</div><p class="modal-note">'+escapeHTML(note||"")+'</p>'+live+'</div>';
+ modal.setAttribute("aria-label",p.title+(lang==="ar"?" — تفاصيل المشروع":" project case study"));modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");$(".modal-close",modalPanel).focus();
  $(".modal-close",modalPanel).addEventListener("click",closeProject);
 }
 function closeProject(){

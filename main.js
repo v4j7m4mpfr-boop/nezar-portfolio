@@ -44,7 +44,7 @@ $("#projects").addEventListener("click",e=>{const card=e.target.closest("[data-p
 addEventListener("keydown",e=>{
  if(e.key==="Escape"){closeProject();if(menuOpen)setMenu(false);return;}
  if(e.key==="Tab"&&modal.classList.contains("open")){
-  const items=$("button:not([disabled]),a[href], [tabindex]:not([tabindex="-1"])",modalPanel).filter(el=>el.offsetParent!==null);
+  const items=$('button:not([disabled]),a[href], [tabindex]:not([tabindex="-1"])',modalPanel).filter(el=>el.offsetParent!==null);
   if(!items.length)return;
   const first=items[0],last=items[items.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}

@@ -6,7 +6,8 @@ const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const modal=$("#project-modal"), modalPanel=$("#modal-panel");
 let activeTrigger=null, menuOpen=false, lang="en";
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-$("#year").textContent=new Date().getFullYear();
+const yearNode=$("#year");
+if(yearNode) yearNode.textContent=new Date().getFullYear();
 
 function setMenu(open){
  const menu=$("#mobile-menu"), btn=$(".menu-toggle");

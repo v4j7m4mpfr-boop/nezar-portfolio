@@ -44,7 +44,7 @@ $("#projects").addEventListener("click",e=>{const card=e.target.closest("[data-p
 addEventListener("keydown",e=>{
  if(e.key==="Escape"){closeProject();if(menuOpen)setMenu(false);return;}
  if(e.key==="Tab"&&modal.classList.contains("open")){
-  const items=$('button:not([disabled]),a[href], [tabindex]:not([tabindex="-1"])',modalPanel).filter(el=>el.offsetParent!==null);
+  const items=Array.from(modalPanel.querySelectorAll('button:not([disabled]),a[href], [tabindex]:not([tabindex="-1"])')).filter(el=>el.offsetParent!==null);
   if(!items.length)return;
   const first=items[0],last=items[items.length-1];
   if(!modalPanel.contains(document.activeElement)){e.preventDefault();first.focus();}
@@ -99,9 +99,9 @@ addEventListener("scroll",()=>{
 },{passive:true});
 if("IntersectionObserver"in window&&!reduce){
  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in-view");io.unobserve(entry.target)}}),{threshold:.12});
- $(".about-layout,.work-intro,.project-card,.expertise-heading,.services-layout,.tools-block,.contact-content").forEach(el=>io.observe(el));
+ Array.from(document.querySelectorAll(".about-layout,.work-intro,.project-card,.expertise-heading,.services-layout,.tools-block,.contact-content")).forEach(el=>io.observe(el));
 }
-const navTargets=$(".desktop-nav a").map(a=>({link:a,section:$(a.getAttribute("href"))})).filter(x=>x.section);
+const navTargets=Array.from(document.querySelectorAll(".desktop-nav a")).map(a=>({link:a,section:document.querySelector(a.getAttribute("href"))})).filter(x=>x.section);
 if("IntersectionObserver"in window){
  const navObserver=new IntersectionObserver(entries=>{
   const current=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];

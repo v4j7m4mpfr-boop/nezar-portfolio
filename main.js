@@ -29,9 +29,9 @@ function artMarkup(p){
 function openProject(p,trigger){
  if(!p)return;
  activeTrigger=trigger||document.activeElement;
- const live=p.live ? '<a class="modal-visit" href="'+escapeHTML(p.live)+'" '+(/^https?:/i.test(p.live)?'target="_blank" rel="noopener"':'')+'><span>VISIT LIVE WEBSITE</span><i>↗</i></a>' : '<div class="modal-visit disabled"><span>WEBSITE PREVIEW NOT AVAILABLE YET</span><i>—</i></div>';
+ const live=p.live ? '<a class="modal-visit" href="'+escapeHTML(p.live)+'" target="_blank" rel="noopener"><span>VISIT LIVE WEBSITE</span><i>↗</i></a>' : '<div class="modal-visit disabled"><span>WEBSITE PREVIEW NOT AVAILABLE YET</span><i>—</i></div>';
  modalPanel.innerHTML='<div class="modal-visual">'+artMarkup(p)+'</div><div class="modal-copy"><div class="modal-head"><div><span class="micro-label">PROJECT / CASE STUDY</span><h2>'+escapeHTML(p.title)+'</h2></div><button class="modal-close" type="button" aria-label="Close case study">×</button></div><p class="modal-summary">'+escapeHTML(p.summary)+'</p><div class="modal-tags">'+(p.tags||[]).map(t=>'<span>'+escapeHTML(t)+'</span>').join("")+'</div><p class="modal-note">'+escapeHTML(p.note||"")+'</p>'+live+'</div>';
- modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");$(".modal-close",modalPanel).focus();
+ modal.setAttribute("aria-label",p.title+" project case study");modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");$(".modal-close",modalPanel).focus();
  $(".modal-close",modalPanel).addEventListener("click",closeProject);
 }
 function closeProject(){
@@ -47,7 +47,8 @@ addEventListener("keydown",e=>{
   const items=$('button:not([disabled]),a[href], [tabindex]:not([tabindex="-1"])',modalPanel).filter(el=>el.offsetParent!==null);
   if(!items.length)return;
   const first=items[0],last=items[items.length-1];
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  if(!modalPanel.contains(document.activeElement)){e.preventDefault();first.focus();}
+  else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
  }
 });

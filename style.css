@@ -120,3 +120,83 @@
  .modal-visual .project-shot{padding:12px}
  .project-shot:before{border-radius:8px}
 }
+
+
+/* Glass finish — footer, controls and action surfaces */
+.site-footer{
+ position:relative;display:block;padding:34px var(--gutter) 22px;
+ background:linear-gradient(135deg,rgba(22,27,35,.94),rgba(9,11,15,.98));
+ border-top:1px solid rgba(255,255,255,.12);
+}
+.site-footer:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 0%,rgba(169,201,245,.10),transparent 48%)}
+.footer-main,.footer-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.footer-main{padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.10)}
+.footer-brand{font:800 28px/1 var(--display);letter-spacing:-.1em}
+.footer-descriptor{font:8px var(--mono);letter-spacing:.2em;color:#818b9a}
+.footer-bottom{padding-top:19px}
+.footer-copyright{font:8px var(--mono);letter-spacing:.11em;color:#747e8d}
+.back-top{
+ display:inline-flex;align-items:center;gap:18px;padding:12px 16px;
+ border:1px solid rgba(255,255,255,.16);border-radius:999px;
+ background:rgba(255,255,255,.055);color:#dce5f2;
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ font:8px var(--mono);letter-spacing:.12em;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s;
+}
+.back-top i{font-style:normal;font-size:15px;color:var(--blue);transition:transform .25s}
+.back-top:hover{background:rgba(169,201,245,.13);border-color:rgba(169,201,245,.45);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.back-top:hover i{transform:translate(2px,-2px)}
+/* Recognisable, lightweight technology marks */
+.tool-logos{gap:10px}
+.tool-logo{min-width:105px;min-height:60px;padding:10px 13px!important;display:flex;align-items:center;gap:10px;border-radius:10px!important;background:rgba(255,255,255,.32);box-shadow:0 4px 18px rgba(20,30,45,.035)}
+.tool-logo b{font:600 11px var(--font);color:#535b65}
+.tool-mark{width:26px;height:26px;display:grid;place-items:center;flex:none;font:800 12px var(--display);font-style:normal;letter-spacing:-.06em;border-radius:6px}
+.mark-html{background:#e8a07f;color:#fff}.mark-css{background:#7ea9d9;color:#fff}
+.mark-js{background:#f1d66b;color:#252525;font:800 9px var(--mono)}
+.mark-git{background:#e9a18c;color:#fff;font-size:13px}
+.mark-github{background:#20232a;color:#fff;font:700 8px var(--mono);letter-spacing:-.08em}
+.mark-node{background:#91b58b;color:#fff}.mark-react{background:#b8d9e8;color:#286b91;font-size:17px}
+.tool-logo:hover{background:#fff;border-color:#b5c9e2;transform:translateY(-3px)}
+/* Consistent glass controls */
+.lang-toggle,.menu-toggle,.mobile-lang,.mobile-menu-close,.modal-close,.more-projects,.service-tab,.project-action,.contact-card,.modal-visit{
+ transition:background .25s,border-color .25s,color .25s,transform .25s,box-shadow .25s;
+}
+.lang-toggle{min-width:38px;height:38px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lang-toggle:hover,.mobile-lang:hover,.menu-toggle:hover{background:rgba(255,255,255,.12);border-color:rgba(169,201,245,.42)}
+.menu-toggle{border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mobile-lang{padding:13px 18px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.055)}
+.mobile-menu-close{width:38px;height:38px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.more-projects{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.more-projects:hover{background:rgba(169,201,245,.12);border-color:rgba(169,201,245,.48);transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,0,0,.22)}
+.project-action{padding:9px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.055);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.project-card:hover .project-action{background:rgba(169,201,245,.13);border-color:rgba(169,201,245,.38)}
+.contact-card{background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding-left:78px}
+.contact-card:hover{box-shadow:0 18px 48px rgba(0,0,0,.2)}
+.contact-icon{position:absolute;left:22px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.07)}
+.contact-icon svg{width:20px;height:20px;fill:none;stroke:#c8d9f0;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.whatsapp-icon svg path:last-child{fill:rgba(200,217,240,.08)}
+.instagram-icon .instagram-dot{fill:#c8d9f0;stroke:none}
+.contact-card i{width:28px;height:28px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(255,255,255,.06)}
+.modal-close{background:rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.modal-close:hover{background:rgba(255,255,255,.14);border-color:rgba(169,201,245,.5);transform:rotate(90deg)}
+.modal-visit{border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.modal-visit:hover{background:#edf4ff;transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.25)}
+.service-tab{transition:color .25s,background .25s,padding .25s}
+.service-tab:hover{padding-left:9px;background:rgba(30,45,64,.045)}
+[dir=rtl] .service-tab:hover{padding-left:0;padding-right:9px}
+[dir=rtl] .contact-card{padding-left:24px;padding-right:78px}
+[dir=rtl] .contact-icon{left:auto;right:22px}
+[dir=rtl] .footer-main,[dir=rtl] .footer-bottom{direction:rtl}
+@media(max-width:620px){
+ .site-footer{padding:28px 22px 20px}
+ .footer-main{padding-bottom:22px;align-items:flex-start;flex-direction:column;gap:10px}
+ .footer-descriptor{font-size:7px}
+ .footer-bottom{align-items:flex-start;flex-direction:column-reverse;gap:18px}
+ .footer-copyright{font-size:7px;line-height:1.7}
+ .back-top{align-self:flex-end}
+ .tool-logo{min-width:calc(50% - 6px);flex:1}
+ .contact-card{padding-left:74px}
+ [dir=rtl] .contact-card{padding-left:24px;padding-right:74px}
+}
+@media(prefers-reduced-motion:reduce){
+ .back-top,.tool-logo,.contact-card,.modal-close,.more-projects{transition:none}
+}

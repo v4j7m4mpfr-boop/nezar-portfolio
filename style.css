@@ -35,3 +35,8 @@
  [dir=rtl] .modal-close{right:auto;left:18px}
  .modal-head{padding-right:42px}
 }
+
+.project-action{display:inline-flex;align-items:center;gap:10px;font:8px var(--mono);letter-spacing:.12em;color:#a9c9f5;white-space:nowrap}
+.project-action i{font-style:normal;font-size:17px;transition:transform .25s}
+.project-card:hover .project-action i{transform:translate(3px,-3px)}
+[dir=rtl] .project-action{direction:rtl}

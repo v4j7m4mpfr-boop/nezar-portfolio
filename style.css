@@ -73,3 +73,20 @@
 @media(max-width:620px){
   .hero h1 .outline-word{font-size:.78em;letter-spacing:-.075em}
 }
+
+/* Keyboard focus visibility and dialog/mobile interaction polish */
+:focus-visible{outline:2px solid #a9c9f5;outline-offset:4px}
+.desktop-nav a.active{color:#fff;position:relative}
+.desktop-nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:1px;background:#a9c9f5}
+.modal-close:focus-visible,.menu-toggle:focus-visible,.lang-toggle:focus-visible,.mobile-menu-close:focus-visible{outline:2px solid #a9c9f5;outline-offset:4px}
+@media(max-width:620px){
+ .modal-copy{min-height:0}
+ .modal-summary{font-size:12px;line-height:1.65;margin:16px 0 12px}
+ .modal-tags{gap:5px}
+ .modal-tags span{font-size:7px;padding:6px 7px}
+ .modal-note{font-size:10px;line-height:1.55;padding-top:12px}
+ .modal-visit{margin-top:12px;padding:13px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-scene,.scene-object,.scene-ring,.scene-glow,.intro-orb{animation:none!important}
+}

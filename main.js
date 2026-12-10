@@ -20,6 +20,7 @@ $$(".mobile-menu a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 
 const projectById=id=>[...(window.PROJECTS||[]),...(window.MORE_PROJECTS||[])].find(p=>p.id===id);
 function artMarkup(p){
+ if(p.imageTile) return '<div class="project-art project-shot shot-'+escapeHTML(p.imageTile)+'" role="img" aria-label="'+escapeHTML(p.title)+' website screenshot"></div>';
  if(p.art==="nova") return '<div class="project-art art-nova"><div class="art-window"><div class="window-bar"><i></i><i></i><i></i><b>NOVA DENTAL</b></div><div class="nova-preview"><small>YOUR SMILE, REIMAGINED.</small><strong>CONFIDENCE<br>STARTS HERE.</strong><i></i></div></div></div>';
  if(p.art==="iron") return '<div class="project-art art-iron"><span class="iron-mark">IRON<span>.</span></span><strong>BUILT<br>NOT BORN.</strong><small>STRENGTH · DISCIPLINE · POWER</small></div>';
  if(p.art==="senioro") return '<div class="project-art art-senioro"><span class="senioro-serif">senioro</span><span class="senioro-sub">THE ART OF GIFTING</span></div>';

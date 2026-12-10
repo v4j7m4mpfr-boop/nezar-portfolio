@@ -1,51 +1,11 @@
 window.PROJECTS = [
-  {
-    id:"novadental",title:"NovaDental",category:"HEALTHCARE / LANDING PAGE",
-    image:"https://image.thum.io/get/width/900/crop/650/noanimate/https://v4j7m4mpfr-boop.github.io/dental-clinic-landing-page/",
-    summary:"A refined digital presence for a modern dental clinic, built around trust, clarity, and a calm visual language.",
-    note:"An independent concept project. Brand, clinic details, testimonials, and contact information are fictional.",
-    tags:["HTML","CSS","Responsive design"],
-    live:"https://v4j7m4mpfr-boop.github.io/dental-clinic-landing-page/",
-    details:[["The experience","A clear hero, treatment highlights, patient stories, and direct contact paths."],["Design direction","A calm, premium identity with a photography-led layout and clear hierarchy."],["Focus","Responsive presentation, accessible structure, and conversion-focused calls to action."]]
-  },
-  {
-    id:"fashion",title:"Velturi",category:"FASHION / E-COMMERCE CONCEPT",
-    image:"https://image.thum.io/get/width/900/crop/650/noanimate/https://nezar-portfolio.pages.dev/projects/velturi/",
-    summary:"A contemporary fashion storefront with an editorial attitude and a considered shopping experience.",
-    note:"An independent concept project created to explore fashion e-commerce, art direction, and product discovery.",
-    tags:["HTML","CSS","JavaScript","E-commerce UI"],live:"projects/velturi/",
-    details:[["The experience","Editorial campaign layout, curated collections, product cards, and a working bag counter."],["Design direction","Warm ivory, deep espresso, oversized typography, and high-contrast product imagery."],["Focus","Product discovery, responsive layout, and small interactions that make shopping feel effortless."]]
-  },
-  {
-    id:"restaurant",title:"Sorella",category:"HOSPITALITY / RESTAURANT WEBSITE",
-    image:"https://image.thum.io/get/width/900/crop/650/noanimate/https://nezar-portfolio.pages.dev/projects/sorella/",
-    summary:"A modern Italian dining destination brought to life through warm tones, bold type, and a menu-first experience.",
-    note:"An independent restaurant website concept. Restaurant identity, menu, and details are fictional.",
-    tags:["HTML","CSS","JavaScript","Responsive design"],live:"projects/sorella/",
-    details:[["The experience","A full-screen welcome, signature dishes, menu categories, and a reservation enquiry form."],["Design direction","Terracotta, cream, olive, and expressive editorial typography."],["Focus","Making the menu easy to explore and the reservation action easy to find."]]
-  },
-  {
-    id:"dashboard",title:"Northstar",category:"SAAS / ADMIN DASHBOARD",
-    image:"https://image.thum.io/get/width/900/crop/650/noanimate/https://nezar-portfolio.pages.dev/projects/northstar/",
-    summary:"A focused operations dashboard that turns business activity into a clear, readable daily overview.",
-    note:"An independent dashboard concept using sample data for demonstration. No real customer or business data is shown.",
-    tags:["HTML","CSS","JavaScript","Dashboard UI"],live:"projects/northstar/",
-    details:[["The experience","Overview metrics, revenue visualization, recent transactions, and a responsive navigation system."],["Design direction","A light workspace, restrained blue accents, and dense information with generous breathing room."],["Focus","Information hierarchy, useful data visualization, and a practical responsive layout."]]
-  },
-  {
-    id:"travel",title:"Elsewhere",category:"TRAVEL / BOOKING EXPERIENCE",
-    image:"https://image.thum.io/get/width/900/crop/650/noanimate/https://nezar-portfolio.pages.dev/projects/elsewhere/",
-    summary:"A travel discovery and booking concept designed to make the next destination feel one step closer.",
-    note:"An independent travel platform concept. Destinations and sample prices are illustrative; no bookings are processed.",
-    tags:["HTML","CSS","JavaScript","Booking UI"],live:"projects/elsewhere/",
-    details:[["The experience","Destination discovery, curated stays, and an interactive trip search."],["Design direction","Airy layouts, landscape-led cards, and a relaxed travel editorial style."],["Focus","A simple search flow and destination browsing that works across screen sizes."]]
-  },
-  {
-    id:"playground",title:"Playform",category:"DIGITAL LAB / INTERACTIVE PLAYGROUND",
-    image:"https://image.thum.io/get/width/900/crop/650/noanimate/https://nezar-portfolio.pages.dev/projects/playform/",
-    summary:"A small digital playground for motion, type, color, and playful interactions.",
-    note:"An independent experimental project built to explore creative coding and interaction design.",
-    tags:["HTML","CSS","JavaScript","Creative coding"],live:"projects/playform/",
-    details:[["The experience","A responsive interactive canvas with playful controls, changing visual modes, and motion."],["Design direction","A minimal dark stage with electric color and oversized typography."],["Focus","Exploration, interaction feedback, and expressive frontend experiments."]]
-  }
+{id:"novadental",title:"NovaDental",type:"Dental Website",description:"A dental clinic website concept focused on calm visual direction, clear treatment information and an approachable patient journey.",status:"Independent concept project · fictional clinic identity and details.",url:"https://v4j7m4mpfr-boop.github.io/dental-clinic-landing-page/",image:"https://image.thum.io/get/width/1200/crop/760/noanimate/https://v4j7m4mpfr-boop.github.io/dental-clinic-landing-page/",color:"#83c7c3",visual:"NOVA"},
+{id:"iron-district",title:"Iron District",type:"Fitness Website",description:"A bold fitness brand web experience built around strong typography, focused messaging and a high-energy visual identity.",status:"Independent concept project.",url:"",image:"",color:"#c7f36b",visual:"IRON\nDISTRICT"},
+{id:"senioro",title:"Senioro",type:"E-commerce Experience",description:"An e-commerce experience for Senioro, a sub-brand developed within the MJ Events ecosystem, with a considered product presentation and shopping flow.",status:"In development · preview concept; not presented as a launched client store.",url:"",image:"",color:"#8b2338",visual:"SENIORO"},
+{id:"mj-events",title:"MJ Events",type:"Events Website",description:"A digital presence concept for an events company, designed to communicate its services and the scale of its event experiences.",status:"In development · not yet handed over or published on the company website.",url:"",image:"",color:"#d8b77a",visual:"MJ EVENTS"},
+{id:"velturi",title:"Velturi",type:"Fashion E-commerce Concept",description:"An editorial fashion storefront exploring product discovery and a considered shopping experience.",status:"Independent concept project.",url:"projects/velturi/",image:"https://image.thum.io/get/width/900/crop/650/noanimate/https://nezar-portfolio.pages.dev/projects/velturi/",color:"#b99578",visual:"VELTURI"},
+{id:"sorella",title:"Sorella",type:"Restaurant Website",description:"A restaurant website concept with warm tones, expressive typography and a menu-first experience.",status:"Independent concept project · fictional restaurant identity and details.",url:"projects/sorella/",image:"https://image.thum.io/get/width/900/crop/650/noanimate/https://nezar-portfolio.pages.dev/projects/sorella/",color:"#c87858",visual:"SORELLA"},
+{id:"northstar",title:"Northstar",type:"Dashboard Interface",description:"An operations dashboard concept focused on information hierarchy, useful data visualization and responsive layout.",status:"Independent concept project · sample data only.",url:"projects/northstar/",image:"https://image.thum.io/get/width/900/crop/650/noanimate/https://nezar-portfolio.pages.dev/projects/northstar/",color:"#8aa6c8",visual:"NORTHSTAR"},
+{id:"elsewhere",title:"Elsewhere",type:"Travel Experience",description:"A travel discovery concept built around destination browsing and a simple trip search flow.",status:"Independent concept project · no bookings are processed.",url:"projects/elsewhere/",image:"https://image.thum.io/get/width/900/crop/650/noanimate/https://nezar-portfolio.pages.dev/projects/elsewhere/",color:"#8bb6aa",visual:"ELSEWHERE"},
+{id:"playform",title:"Playform",type:"Interactive Playground",description:"A small digital playground for motion, type, color and playful frontend interactions.",status:"Independent experimental project.",url:"projects/playform/",image:"https://image.thum.io/get/width/900/crop/650/noanimate/https://nezar-portfolio.pages.dev/projects/playform/",color:"#b49bf1",visual:"PLAYFORM"}
 ];

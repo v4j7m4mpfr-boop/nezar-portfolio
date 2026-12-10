@@ -4,7 +4,7 @@ const $ = (s,root=document) => root.querySelector(s);
 const $$ = (s,root=document) => [...root.querySelectorAll(s)];
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const modal=$("#project-modal"), modalPanel=$("#modal-panel");
-let activeTrigger=null, previousScroll=0, menuOpen=false, lang="en";
+let activeTrigger=null, menuOpen=false, lang="en";
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("#year").textContent=new Date().getFullYear();
 
@@ -40,8 +40,17 @@ function closeProject(){
  if(activeTrigger&&activeTrigger.focus)activeTrigger.focus();
 }
 $("#projects").addEventListener("click",e=>{const card=e.target.closest("[data-project]");if(card)openProject(projectById(card.dataset.project),card)});
-modal.addEventListener("click",e=>{if(e.target===$(".modal-backdrop",modal))return;});
-addEventListener("keydown",e=>{if(e.key==="Escape"){closeProject();if(menuOpen)setMenu(false)}});
+
+addEventListener("keydown",e=>{
+ if(e.key==="Escape"){closeProject();if(menuOpen)setMenu(false);return;}
+ if(e.key==="Tab"&&modal.classList.contains("open")){
+  const items=$("button:not([disabled]),a[href], [tabindex]:not([tabindex="-1"])",modalPanel).filter(el=>el.offsetParent!==null);
+  if(!items.length)return;
+  const first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+ }
+});
 function renderMore(){
  const root=$("#extra-projects");
  root.innerHTML=(window.MORE_PROJECTS||[]).map(p=>'<button class="extra-card" type="button" data-project="'+escapeHTML(p.id)+'"><span class="extra-art">'+escapeHTML(p.artText)+'</span><strong>'+escapeHTML(p.title)+'</strong><small>'+escapeHTML(p.category)+'</small></button>').join("");

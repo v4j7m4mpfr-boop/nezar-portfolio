@@ -68,3 +68,8 @@
   .about-heading h2{font-size:46px}
   .work-intro h2,.expertise-heading h2,.contact-content h2{font-size:54px}
 }
+
+/* Keep only the long final hero word slightly smaller on mobile */
+@media(max-width:620px){
+  .hero h1 .outline-word{font-size:.78em;letter-spacing:-.075em}
+}

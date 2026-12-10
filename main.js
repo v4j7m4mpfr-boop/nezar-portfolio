@@ -73,7 +73,6 @@ $("#more-projects").addEventListener("click",()=>{
  const root=$("#extra-projects"),btn=$("#more-projects"),open=btn.getAttribute("aria-expanded")!=="true";
  btn.setAttribute("aria-expanded",String(open));root.hidden=!open;
  $(".more-projects span",btn).textContent=open?(lang==="en"?"SHOW LESS":"عرض أقل"):(lang==="en"?"EXPLORE MORE PROJECTS":"استكشف مشاريع أخرى");
- $(".more-projects i",btn).textContent=open?"−":"＋";
  if(open)root.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
 });
 const serviceCopy={

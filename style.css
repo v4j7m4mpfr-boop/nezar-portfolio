@@ -200,3 +200,32 @@
 @media(prefers-reduced-motion:reduce){
  .back-top,.tool-logo,.contact-card,.modal-close,.more-projects{transition:none}
 }
+
+
+/* Expressive section typography — headings lead, decorative labels stay out */
+.about-heading h2,.work-intro h2,.expertise-heading h2,.contact-content h2{
+  font-family:var(--display);font-weight:800;letter-spacing:-.085em;
+  text-wrap:balance;position:relative;
+}
+.about-heading h2{font-size:clamp(66px,8.2vw,116px);line-height:.88;max-width:850px}
+.about-heading h2 i,.work-intro h2 i,.expertise-heading h2 i,.contact-content h2 i{
+  font-style:normal;-webkit-text-stroke:1px currentColor;color:transparent;
+}
+.work-intro h2{font-size:clamp(92px,14vw,190px);line-height:.78;letter-spacing:-.105em}
+.expertise-heading h2{font-size:clamp(78px,11vw,148px);line-height:.82;letter-spacing:-.095em}
+.contact-content h2{font-size:clamp(88px,12vw,158px);line-height:.8;letter-spacing:-.1em}
+.about-heading h2:after,.work-intro h2:after,.expertise-heading h2:after,.contact-content h2:after{
+  content:"";display:block;width:clamp(48px,7vw,96px);height:3px;margin-top:28px;
+  background:linear-gradient(90deg,var(--blue),transparent);opacity:.8
+}
+.work-intro h2:after{background:linear-gradient(90deg,#c8f27a,transparent)}
+.expertise-heading h2:after{background:linear-gradient(90deg,#17191d,transparent)}
+.contact-content h2:after{background:linear-gradient(90deg,var(--blue),transparent)}
+.about-heading .micro-label,.contact-content .micro-label,.service-description .micro-label,.tools-heading .micro-label{display:none!important}
+@media(max-width:620px){
+ .about-heading h2{font-size:clamp(54px,14.5vw,78px)}
+ .work-intro h2{font-size:clamp(72px,19vw,112px)}
+ .expertise-heading h2{font-size:clamp(62px,16vw,94px)}
+ .contact-content h2{font-size:clamp(68px,17vw,100px)}
+ .about-heading h2:after,.work-intro h2:after,.expertise-heading h2:after,.contact-content h2:after{margin-top:20px}
+}

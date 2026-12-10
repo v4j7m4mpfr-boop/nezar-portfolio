@@ -99,6 +99,15 @@ addEventListener("scroll",()=>{
 },{passive:true});
 if("IntersectionObserver"in window&&!reduce){
  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in-view");io.unobserve(entry.target)}}),{threshold:.12});
- $$(".about-layout,.work-intro,.project-card,.expertise-heading,.services-layout,.tools-block,.contact-content").forEach(el=>io.observe(el));
+ $(".about-layout,.work-intro,.project-card,.expertise-heading,.services-layout,.tools-block,.contact-content").forEach(el=>io.observe(el));
+}
+const navTargets=$(".desktop-nav a").map(a=>({link:a,section:$(a.getAttribute("href"))})).filter(x=>x.section);
+if("IntersectionObserver"in window){
+ const navObserver=new IntersectionObserver(entries=>{
+  const current=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(!current)return;
+  navTargets.forEach(x=>x.link.classList.toggle("active",x.section===current.target));
+ },{rootMargin:"-30% 0px -55% 0px",threshold:[0,.1,.25,.5]});
+ navTargets.forEach(x=>navObserver.observe(x.section));
 }
 })();

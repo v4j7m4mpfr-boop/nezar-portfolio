@@ -424,3 +424,32 @@
   .contact-content{padding:38px 0 28px}
   .contact-content>.section-name{font-size:22px;margin-bottom:18px}
 }
+
+
+/* Comfortable typography for the Work, Expertise and Contact section labels */
+.work-intro>.work-title-wrap>.section-name,
+.expertise-heading>.expertise-title-wrap>.section-name,
+.contact-content>.section-name{
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(19px,2.1vw,25px);
+  font-weight:600;
+  line-height:1.25;
+  letter-spacing:.025em;
+  text-transform:uppercase;
+}
+.work-intro>.work-title-wrap>.section-name,
+.expertise-heading>.expertise-title-wrap>.section-name{
+  margin:0;
+}
+.contact-content>.section-name{
+  margin:0 0 22px;
+}
+@media(max-width:620px){
+  .work-intro>.work-title-wrap>.section-name,
+  .expertise-heading>.expertise-title-wrap>.section-name,
+  .contact-content>.section-name{
+    font-size:19px;
+    letter-spacing:.02em;
+  }
+  .contact-content>.section-name{margin-bottom:18px}
+}

@@ -1021,3 +1021,31 @@
 @media(prefers-reduced-motion:reduce){
   .intro-screen{display:none}
 }
+
+
+/* Expertise project mockups — swap the real project visual with a soft reveal */
+#service-display .service-visual.project-shot{
+  min-height:0;
+  width:100%;
+  aspect-ratio:3/2;
+  padding:0;
+  animation:expertiseMockupIn .48s cubic-bezier(.2,.75,.2,1) both;
+}
+#service-display .service-visual.project-shot:before{
+  width:min(100%,780px);
+  aspect-ratio:3/2;
+  max-height:none;
+  border-radius:10px;
+}
+#service-display .service-visual.project-shot:after{display:none}
+@keyframes expertiseMockupIn{
+  from{opacity:0;transform:translateY(8px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:620px){
+  #service-display .service-visual.project-shot{aspect-ratio:3/2;min-height:0}
+  #service-display .service-visual.project-shot:before{width:100%;border-radius:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  #service-display .service-visual.project-shot{animation:none}
+}

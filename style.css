@@ -1176,3 +1176,13 @@
   [dir=rtl] .contact-card .contact-icon{left:auto;right:19px}
 }
 @media(prefers-reduced-motion:reduce){.contact-card{transition:none}}
+
+
+/* Contact brand names — refined display typography */
+.contact-card-label{
+  font-family:var(--display);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.16em;
+  line-height:1;
+}

@@ -431,7 +431,7 @@
 .expertise-heading>.expertise-title-wrap>.section-name,
 .contact-content>.section-name{
   font-family:'DM Sans',sans-serif;
-  font-size:clamp(19px,2.1vw,25px);
+  font-size:clamp(21px,2.3vw,27px);
   font-weight:500;
   line-height:1.25;
   letter-spacing:.025em;
@@ -448,7 +448,7 @@
   .work-intro>.work-title-wrap>.section-name,
   .expertise-heading>.expertise-title-wrap>.section-name,
   .contact-content>.section-name{
-    font-size:19px;
+    font-size:21px;
     letter-spacing:.02em;
   }
   .contact-content>.section-name{margin-bottom:18px}

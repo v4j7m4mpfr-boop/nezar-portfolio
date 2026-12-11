@@ -315,3 +315,29 @@
   .hero h1 .outline-word{font-size:34px}
   .section-name{font-size:22px}
 }
+
+
+/* About section: remove headline gap and tighten the section ending */
+.about-layout{
+  align-items:start;
+  padding:54px 0 26px;
+  gap:8vw;
+}
+.about-heading{padding-top:6px}
+.about-heading .section-name{margin:0}
+.about-copy{padding-top:0;margin-top:0}
+.about-section{padding-bottom:54px}
+@media(max-width:620px){
+  .about-section{padding-bottom:30px}
+  .about-layout{
+    grid-template-columns:1fr;
+    gap:20px;
+    padding:34px 0 18px;
+  }
+  .about-heading{padding-top:0}
+  .about-heading .section-name{margin-bottom:0}
+  .about-copy{padding:0;margin:0}
+  .about-lead{margin-bottom:16px}
+  .about-copy>p:not(.about-lead){margin-bottom:0}
+  .about-rule{margin-top:18px;padding-top:12px}
+}

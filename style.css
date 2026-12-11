@@ -106,13 +106,16 @@
  .hero-scene.is-live .scene-fallback{opacity:0}
 }
 
-/* Original project screenshots */
+/* Original project screenshots — cropped website views, no desktop chrome */
 .project-shot{display:flex;align-items:center;justify-content:center;background:#0a0d12;overflow:hidden}
-.project-shot:before{content:"";display:block;width:min(100%,780px);height:auto;aspect-ratio:3/2;max-height:100%;background-image:url("assets/project-screenshots.webp");background-repeat:no-repeat;background-size:200% 200%;box-shadow:0 28px 80px rgba(0,0,0,.38);border-radius:10px}
-.shot-nova:before{background-position:0 0}
-.shot-iron:before{background-position:100% 0}
-.shot-senioro:before{background-position:0 100%}
-.shot-mj:before{background-position:100% 100%}
+.project-shot:before{
+ content:"";display:block;width:min(100%,780px);height:auto;aspect-ratio:3/2;max-height:100%;
+ background-image:url("assets/project-screenshots.webp");background-repeat:no-repeat;background-size:300% auto;background-position:0% center;
+ background-color:#0a0d12;box-shadow:0 28px 80px rgba(0,0,0,.38);border-radius:10px;
+}
+.shot-nova:before{background-position:0% center}
+.shot-iron:before{background-position:50% center}
+.shot-senioro:before{background-position:100% center}
 .project-shot:after{border-color:rgba(255,255,255,.05)}
 .modal-visual .project-shot{padding:24px;background:#0a0d12}
 .modal-visual .project-shot:before{width:min(100%,720px);height:auto;aspect-ratio:3/2;max-height:100%;border-radius:12px}
@@ -120,7 +123,6 @@
  .modal-visual .project-shot{padding:12px}
  .project-shot:before{border-radius:8px}
 }
-
 
 /* Glass finish — footer, controls and action surfaces */
 .site-footer{

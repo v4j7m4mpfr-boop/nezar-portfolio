@@ -1057,6 +1057,18 @@
 .tool-logos{display:flex;flex-wrap:wrap;gap:14px;align-content:start}
 .tool-logo{position:relative;width:52px;height:52px;padding:11px!important;display:grid;place-items:center;border:1px solid rgba(24,32,43,.13)!important;border-radius:10px!important;background:rgba(255,255,255,.38);color:inherit;transition:transform .25s ease,background .25s ease,border-color .25s ease!important}
 .tool-logo img{display:block;width:26px;height:26px;object-fit:contain;transition:transform .25s ease}
+
+/* Soft native-brand glow for each technology mark */
+.tool-logo img{filter:drop-shadow(0 0 5px var(--tech-glow,transparent))}
+.tool-logo[data-name="HTML5"]{--tech-glow:rgba(227,79,38,.48)}
+.tool-logo[data-name="CSS3"]{--tech-glow:rgba(38,77,228,.48)}
+.tool-logo[data-name="JavaScript"]{--tech-glow:rgba(240,219,79,.62)}
+.tool-logo[data-name="Git"]{--tech-glow:rgba(240,80,50,.5)}
+.tool-logo[data-name="GitHub"]{--tech-glow:rgba(25,25,25,.42)}
+.tool-logo[data-name="Node.js"]{--tech-glow:rgba(104,160,99,.55)}
+.tool-logo[data-name="React"]{--tech-glow:rgba(97,218,251,.58)}
+.tool-logo:hover img,.tool-logo:focus-visible img{filter:drop-shadow(0 0 8px var(--tech-glow,transparent))}
+
 .tool-logo:hover,.tool-logo:focus-visible{background:rgba(255,255,255,.82)!important;border-color:rgba(40,60,85,.28)!important;transform:translateY(-4px)}
 .tool-logo:hover img,.tool-logo:focus-visible img{transform:scale(1.08)}
 .tool-logo:after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);padding:6px 9px;border-radius:5px;background:#17202d;color:#fff;font:10px var(--font);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}

@@ -899,3 +899,17 @@
 @media(prefers-reduced-motion:reduce){
   .desktop-nav a,.lang-toggle,.menu-toggle,.mobile-menu-close,.mobile-menu>a,.mobile-menu>a:after,.mobile-menu>a b{transition:none}
 }
+
+
+/* Mobile menu cleanup — remove decorative arrows and item numbering */
+.mobile-menu>a{
+  grid-template-columns:minmax(0,1fr);
+}
+.mobile-menu>a span,
+.mobile-menu>a:after{
+  display:none;
+}
+[dir=rtl] .mobile-menu>a:hover{
+  padding-left:4px;
+  padding-right:10px;
+}

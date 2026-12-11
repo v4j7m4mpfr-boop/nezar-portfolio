@@ -14,10 +14,10 @@
 .contact-section{background:radial-gradient(ellipse at 75% 65%,#172131,#0b0d10 50%);padding-bottom:80px}.contact-content{padding:80px 0 50px;max-width:900px}.contact-content .micro-label{color:#9aa4b3}.contact-content h2{font-size:clamp(66px,10vw,132px);margin:22px 0 24px;line-height:.88}.contact-content h2 i{color:var(--blue)}.contact-content>p:not(.micro-label){max-width:390px;color:#9ca3ae;font-size:14px;line-height:1.8}.contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:52px;max-width:790px}.contact-card{position:relative;min-height:116px;padding:22px 24px;border:1px solid rgba(255,255,255,.15);border-radius:13px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;justify-content:space-between;transition:background .25s,border .25s,transform .25s}.contact-card:hover{background:rgba(255,255,255,.08);border-color:#8bb9ff77;transform:translateY(-3px)}
 
 /* Brand-colored contact actions */
-.contact-card:has(.instagram-icon){border-color:rgba(225,48,108,.38);background:linear-gradient(135deg,rgba(225,48,108,.12),rgba(131,58,180,.08),rgba(253,29,29,.04))}
+.contact-card:has(.instagram-icon){border-color:rgba(168,85,247,.4);background:linear-gradient(135deg,rgba(168,85,247,.14),rgba(124,58,237,.09))}
 .contact-card:has(.instagram-icon) .contact-card-label,
-.contact-card:has(.instagram-icon) .contact-icon{color:#e1306c}
-.contact-card:has(.instagram-icon):hover{background:linear-gradient(135deg,rgba(225,48,108,.24),rgba(131,58,180,.16),rgba(253,29,29,.09));border-color:#e1306c99}
+.contact-card:has(.instagram-icon) .contact-icon{color:#a855f7}
+.contact-card:has(.instagram-icon):hover{background:linear-gradient(135deg,rgba(168,85,247,.25),rgba(124,58,237,.16));border-color:#a855f799}
 .contact-card:has(.whatsapp-icon){border-color:rgba(37,211,102,.36);background:linear-gradient(135deg,rgba(37,211,102,.13),rgba(18,140,126,.07))}
 .contact-card:has(.whatsapp-icon) .contact-card-label,
 .contact-card:has(.whatsapp-icon) .contact-icon{color:#25d366}

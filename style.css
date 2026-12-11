@@ -1186,3 +1186,25 @@
   letter-spacing:.16em;
   line-height:1;
 }
+
+
+/* Instagram contact card — warm signature gradient glass */
+.contact-card:has(.instagram-icon){
+  --contact-glow:rgba(225,48,108,.25);
+  border-color:rgba(225,92,112,.46);
+  background:linear-gradient(118deg,rgba(245,133,41,.15) 0%,rgba(221,42,123,.15) 48%,rgba(129,52,175,.16) 100%);
+}
+.contact-card:has(.instagram-icon):before{
+  background:linear-gradient(115deg,rgba(255,255,255,.1),transparent 42%),radial-gradient(ellipse at 0% 100%,rgba(245,133,41,.2),transparent 60%),radial-gradient(ellipse at 100% 0%,rgba(129,52,175,.2),transparent 62%);
+}
+.contact-card:has(.instagram-icon):hover{
+  border-color:rgba(232,104,132,.78);
+  background:linear-gradient(118deg,rgba(245,133,41,.22) 0%,rgba(221,42,123,.22) 48%,rgba(129,52,175,.22) 100%);
+  box-shadow:0 24px 58px rgba(0,0,0,.28),0 0 34px rgba(221,42,123,.12),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.contact-card:has(.instagram-icon) .contact-icon{
+  color:#f08a9e;
+  border-color:rgba(225,92,112,.4);
+  background:linear-gradient(145deg,rgba(245,133,41,.2),rgba(221,42,123,.13) 55%,rgba(129,52,175,.16));
+}
+.contact-card:has(.instagram-icon) .contact-card-label{color:#f3b0bd}

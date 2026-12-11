@@ -468,3 +468,105 @@
 .hero-content{transform:translateY(-52px)}
 @media(max-width:800px){.hero-content{transform:translateY(-44px)}}
 @media(max-width:620px){.hero-content{transform:translateY(-38px)}}
+
+
+/* Selected Work — restrained glass cards and matching website action buttons */
+.project-card,.extra-card{
+  position:relative;
+  border:1px solid rgba(218,231,249,.13);
+  border-radius:18px;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+  box-shadow:0 14px 38px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.045);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease,background .35s ease;
+}
+.project-card:hover,.extra-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(169,201,245,.34);
+  background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.025));
+  box-shadow:0 22px 54px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.project-art{
+  border-radius:0;
+  isolation:isolate;
+}
+.project-art:after{
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.project-card:hover .project-art{transform:none}
+.project-meta{
+  position:relative;
+  min-height:88px;
+  padding:16px 18px;
+  background:linear-gradient(110deg,rgba(24,29,38,.94),rgba(13,16,22,.97));
+  border-top:1px solid rgba(255,255,255,.09);
+}
+.project-meta strong{font-size:20px}
+.project-meta small{color:#9ca6b5}
+.project-action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 13px;
+  border:1px solid rgba(211,227,248,.2);
+  border-radius:999px;
+  color:#dce7f6;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.035));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 16px rgba(0,0,0,.12);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  font:8px var(--mono);
+  letter-spacing:.12em;
+}
+.project-card:hover .project-action{
+  color:#fff;
+  background:linear-gradient(135deg,rgba(169,201,245,.2),rgba(169,201,245,.07));
+  border-color:rgba(169,201,245,.46);
+  box-shadow:0 6px 20px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.15);
+}
+.extra-card .extra-art{
+  position:relative;
+  min-height:190px;
+  height:220px;
+  background-color:#151a22;
+}
+.extra-card strong,.extra-card small{margin-left:18px;margin-right:18px}
+.extra-card strong{margin-top:16px}
+.extra-card small{margin-bottom:18px}
+.modal-visit{
+  position:relative;
+  overflow:hidden;
+  color:#e4edf9;
+  border:1px solid rgba(211,227,248,.24);
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(169,201,245,.16),rgba(255,255,255,.045));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 28px rgba(0,0,0,.22);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.modal-visit:hover{
+  color:#fff;
+  border-color:rgba(169,201,245,.52);
+  background:linear-gradient(135deg,rgba(169,201,245,.24),rgba(255,255,255,.075));
+}
+.modal-visit i{color:#a9c9f5}
+.modal-visit.disabled{
+  opacity:.42;
+  box-shadow:none;
+}
+@media(max-width:620px){
+  .project-card,.extra-card{border-radius:15px}
+  .project-meta{min-height:78px;padding:13px 14px;gap:10px}
+  .project-meta strong{font-size:18px}
+  .project-action{padding:9px 10px;font-size:7px;letter-spacing:.08em}
+  .extra-card .extra-art{height:170px;min-height:170px}
+  .extra-card strong,.extra-card small{margin-left:14px;margin-right:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-card,.extra-card,.project-action,.modal-visit{transition:none}
+}

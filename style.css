@@ -462,3 +462,9 @@
 .brand-symbol span,.footer-brand span{display:none}
 @media(max-width:800px){.hero-content{transform:translateY(-28px)}.hero h1{font-size:clamp(54px,9.6vw,82px)}}
 @media(max-width:620px){.hero-content{transform:translateY(-24px)}.hero h1{font-size:clamp(37px,10.2vw,48px);line-height:1;letter-spacing:-.075em}.hero h1 .outline-word{font-size:.88em;letter-spacing:-.07em}}
+
+
+/* Hero composition: move the full text group slightly closer to the navbar */
+.hero-content{transform:translateY(-52px)}
+@media(max-width:800px){.hero-content{transform:translateY(-44px)}}
+@media(max-width:620px){.hero-content{transform:translateY(-38px)}}

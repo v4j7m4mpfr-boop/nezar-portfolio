@@ -341,3 +341,46 @@
   .about-copy>p:not(.about-lead){margin-bottom:0}
   .about-rule{margin-top:18px;padding-top:12px}
 }
+
+
+/* About copy — calmer editorial reading rhythm */
+.about-copy{
+  max-width:560px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.about-copy .about-lead{
+  max-width:500px;
+  margin:0;
+  color:#252a32;
+  font-size:clamp(19px,1.75vw,23px);
+  font-weight:500;
+  line-height:1.65;
+  letter-spacing:-.025em;
+  text-wrap:pretty;
+}
+.about-copy>p:not(.about-lead){
+  max-width:500px;
+  margin:0;
+  color:#646b75;
+  font-size:15px;
+  font-weight:400;
+  line-height:1.95;
+  letter-spacing:0;
+  text-wrap:pretty;
+}
+@media(max-width:620px){
+  .about-copy{gap:14px}
+  .about-copy .about-lead{
+    max-width:100%;
+    font-size:19px;
+    line-height:1.65;
+    letter-spacing:-.02em;
+  }
+  .about-copy>p:not(.about-lead){
+    max-width:100%;
+    font-size:14px;
+    line-height:1.85;
+  }
+}

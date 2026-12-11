@@ -384,3 +384,19 @@
     line-height:1.85;
   }
 }
+
+
+/* Use a softer, highly readable typeface for the About copy */
+.about-copy,
+.about-copy .about-lead,
+.about-copy>p:not(.about-lead){
+  font-family:'DM Sans',sans-serif;
+}
+.about-copy .about-lead{
+  font-weight:600;
+  letter-spacing:-.025em;
+}
+.about-copy>p:not(.about-lead){
+  font-weight:400;
+  letter-spacing:0;
+}

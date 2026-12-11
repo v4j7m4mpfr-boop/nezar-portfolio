@@ -400,3 +400,27 @@
   font-weight:400;
   letter-spacing:0;
 }
+
+
+/* Simplify Work, Expertise and Contact: keep the section name, remove oversized display headlines */
+.work-intro,.expertise-heading{
+  align-items:center;
+  padding:42px 0 36px;
+}
+.work-intro .section-name,.expertise-heading .section-name{margin:0}
+.work-intro p,.expertise-heading p{margin:0 5% 0 0}
+.contact-content{padding:52px 0 34px}
+.contact-content>.section-name{
+  display:flex;max-width:none;width:fit-content;margin:0 0 22px;
+  color:#e8edf5;font:800 clamp(22px,3.2vw,36px)/1 var(--display);
+  letter-spacing:-.055em;text-transform:uppercase;
+}
+.contact-content>.section-name:after{display:none}
+.contact-content>p:not(.micro-label):not(.section-name){margin:0}
+@media(max-width:620px){
+  .work-intro,.expertise-heading{display:block;padding:36px 0 30px}
+  .work-intro .section-name,.expertise-heading .section-name{margin:0 0 20px}
+  .work-intro p,.expertise-heading p{margin:0}
+  .contact-content{padding:38px 0 28px}
+  .contact-content>.section-name{font-size:22px;margin-bottom:18px}
+}

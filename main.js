@@ -77,15 +77,15 @@ $("#more-projects").addEventListener("click",()=>{
  if(open)root.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
 });
 const serviceCopy={
- landing:{title:"Landing Pages",arTitle:"صفحات الهبوط",text:"Focused pages designed to introduce an offer, communicate value and guide visitors toward one clear action.",arText:"صفحات مركزة تقدم عرضك، وتوضح قيمته، وتوجه الزوار نحو خطوة واضحة.",cls:"service-landing",label:"01"},
- business:{title:"Business Websites",arTitle:"مواقع الشركات",text:"Complete websites that tell your brand story, present your services and make it easy for customers to connect.",arText:"مواقع متكاملة تحكي قصة علامتك التجارية، وتعرض خدماتك، وتسهل تواصل العملاء معك.",cls:"service-business",label:"02"},
- store:{title:"Online Stores",arTitle:"المتاجر الإلكترونية",text:"Thoughtful storefronts that organize products, support discovery and make the buying journey feel effortless.",arText:"متاجر منظمة تعرض المنتجات، وتسهل اكتشافها، وتجعل رحلة الشراء أكثر سلاسة.",cls:"service-store",label:"03"}
+ landing:{title:"Landing Pages",arTitle:"صفحات الهبوط",text:"Focused pages designed to introduce an offer, communicate value and guide visitors toward one clear action.",arText:"صفحات مركزة تقدم عرضك، وتوضح قيمته، وتوجه الزوار نحو خطوة واضحة.",shot:"nova",mockup:"NovaDental landing page mockup",label:"01"},
+ business:{title:"Business Websites",arTitle:"مواقع الشركات",text:"Complete websites that tell your brand story, present your services and make it easy for customers to connect.",arText:"مواقع متكاملة تحكي قصة علامتك التجارية، وتعرض خدماتك، وتسهل تواصل العملاء معك.",shot:"iron",mockup:"Iron District business website mockup",label:"02"},
+ store:{title:"Online Stores",arTitle:"المتاجر الإلكترونية",text:"Thoughtful storefronts that organize products, support discovery and make the buying journey feel effortless.",arText:"متاجر منظمة تعرض المنتجات، وتسهل اكتشافها، وتجعل رحلة الشراء أكثر سلاسة.",shot:"senioro",mockup:"Senioro online store mockup",label:"03"}
 };
 function setService(key){
  const item=serviceCopy[key];if(!item)return;
  $$(".service-tab").forEach(b=>{const active=b.dataset.service===key;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active))});
  const title=lang==="ar"?item.arTitle:item.title,text=lang==="ar"?item.arText:item.text;
- $("#service-display").innerHTML='<div class="service-visual '+item.cls+'"><div class="mini-browser"><span></span><span></span><span></span><b>'+(key==="landing"?"YOUR IDEA, IN FOCUS.":key==="business"?"BUILT FOR YOUR BUSINESS.":"A BETTER WAY TO SHOP.")+'</b><i></i><em></em></div></div><div class="service-description"><span class="micro-label">'+item.label+' / '+(lang==="en"?"WHAT I BUILD":"ما أقدمه")+'</span><h3>'+title+'</h3><p>'+text+'</p></div>';
+ $("#service-display").innerHTML='<div class="service-visual project-shot shot-'+item.shot+'" role="img" aria-label="'+item.mockup+'"></div><div class="service-description"><span class="micro-label">'+item.label+' / '+(lang==="en"?"WHAT I BUILD":"ما أقدمه")+'</span><h3>'+title+'</h3><p>'+text+'</p></div>';
 }
 $$(".service-tab").forEach(b=>b.addEventListener("click",()=>setService(b.dataset.service)));
 

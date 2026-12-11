@@ -453,3 +453,12 @@
   }
   .contact-content>.section-name{margin-bottom:18px}
 }
+
+
+/* Hero refinement: two-line headline, lifted composition, cleaner wordmark */
+.hero-content{transform:translateY(-34px)}
+.hero h1{font-size:clamp(64px,9.2vw,132px);line-height:.9;letter-spacing:-.09em;white-space:nowrap}
+.hero h1 .outline-word{-webkit-text-stroke:1px rgba(240,242,246,.78);font-size:.88em;letter-spacing:-.085em}
+.brand-symbol span,.footer-brand span{display:none}
+@media(max-width:800px){.hero-content{transform:translateY(-28px)}.hero h1{font-size:clamp(54px,9.6vw,82px)}}
+@media(max-width:620px){.hero-content{transform:translateY(-24px)}.hero h1{font-size:clamp(37px,10.2vw,48px);line-height:1;letter-spacing:-.075em}.hero h1 .outline-word{font-size:.88em;letter-spacing:-.07em}}

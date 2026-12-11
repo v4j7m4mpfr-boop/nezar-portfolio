@@ -432,7 +432,7 @@
 .contact-content>.section-name{
   font-family:'DM Sans',sans-serif;
   font-size:clamp(19px,2.1vw,25px);
-  font-weight:600;
+  font-weight:500;
   line-height:1.25;
   letter-spacing:.025em;
   text-transform:uppercase;

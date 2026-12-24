@@ -1471,3 +1471,37 @@
 @media(max-width:760px){.hero-director{min-height:100svh;padding:100px 22px 18px}.director-top,.director-bottom{font-size:7px;letter-spacing:.09em}.director-top span:nth-child(2){display:none}.director-main{grid-template-columns:1fr;gap:20px;padding:45px 0 28px}.director-kicker{font-size:7px;margin-bottom:24px}.director-copy h1{font-size:clamp(78px,17vw,128px);line-height:.79}.director-lower{margin-top:26px;gap:18px}.director-lower>p{font-size:11px;max-width:310px}.director-actions{flex-direction:row;align-items:center;gap:18px;flex-wrap:wrap}.director-cta{padding:14px 14px;gap:22px;font-size:7px}.director-contact{font-size:7px}.director-object{width:min(76%,360px);margin:0 auto}.object-label-top{left:0}.object-label-side{right:-4%}.object-index{font-size:22px}.director-bottom span:nth-child(2){display:none}}
 @media(max-width:390px){.hero-director{padding-left:18px;padding-right:18px}.director-main{padding-top:38px;gap:16px}.director-copy h1{font-size:clamp(70px,17vw,80px)}.director-object{width:72%}.director-lower>p{max-width:280px}}
 @media(prefers-reduced-motion:reduce){.object-disc{animation:none}}
+
+/* NEZAR — HUMAN-LED EDITORIAL DIRECTION */
+.hero-nezo{position:relative;min-height:100svh;min-height:max(720px,100svh);padding:110px var(--gutter) 24px;background:#e9e8e1;color:#171916;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.hero-nezo:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#77776d .55px,transparent .55px);background-size:5px 5px;mask-image:linear-gradient(90deg,#000,transparent 75%)}
+.nezo-top,.nezo-bottom{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;font:8px var(--mono);letter-spacing:.12em;color:#66685f}
+.nezo-top{padding-bottom:16px;border-bottom:1px solid #b9b9ae}
+.nezo-wordmark{font:800 21px/.9 var(--display);letter-spacing:-.09em;color:#171916}.nezo-wordmark span{font:8px var(--mono);vertical-align:top;margin-left:4px}
+.nezo-hero-grid{position:relative;z-index:1;width:100%;max-width:1540px;margin:auto;display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:clamp(32px,7vw,112px);padding:64px 0 72px}
+.nezo-intro{min-width:0}.nezo-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 30px;color:#64665d;font:8px var(--mono);letter-spacing:.13em}.nezo-eyebrow span{width:7px;height:7px;background:#9bbd35;border-radius:50%}
+.nezo-intro h1{margin:0;font:700 clamp(76px,10.5vw,156px)/.82 var(--display);letter-spacing:-.105em;color:#171916}
+.nezo-intro h1 em{font-style:normal;color:#7d9d25}
+.nezo-intro-bottom{display:flex;align-items:flex-end;gap:34px;margin-top:36px}
+.nezo-intro-bottom p{max-width:255px;margin:0;color:#66685f;font-size:13px;line-height:1.75}
+.nezo-intro-bottom a{white-space:nowrap;padding-bottom:8px;border-bottom:1px solid #171916;font:8px var(--mono);letter-spacing:.1em;color:#171916}.nezo-intro-bottom a b{font-size:15px;margin-left:12px;font-weight:400}
+.nezo-feature{width:100%;max-width:620px;justify-self:end}
+.nezo-feature-head,.nezo-feature-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font:8px var(--mono);letter-spacing:.1em;color:#696b62}
+.nezo-feature-head{padding:0 0 11px;border-bottom:1px solid #b9b9ae}
+.nezo-feature-screen{position:relative;aspect-ratio:1.17;background:#24251f;color:#efeee7;overflow:hidden;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.nezo-feature-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 55%,rgba(255,255,255,.035) 55.2%,transparent 55.5%)}
+.nezo-screen-bar{position:relative;z-index:1;display:flex;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid rgba(239,238,231,.25);font:7px var(--mono);letter-spacing:.09em;color:#c6c5bc}
+.nezo-screen-bar span:first-child{font:800 19px var(--display);letter-spacing:-.1em;color:#f1eee5}
+.nezo-screen-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:20px 3%}
+.nezo-screen-content small{font:8px var(--mono);letter-spacing:.16em;color:#b9b8ac}
+.nezo-screen-content strong{font:800 clamp(42px,6.5vw,90px)/.85 var(--display);letter-spacing:-.09em;color:#f1eee5}
+.nezo-screen-content strong span{color:#a7c73a}
+.nezo-screen-rule{width:100%;height:1px;margin-top:30px;background:rgba(239,238,231,.3)}
+.nezo-screen-foot{width:100%;display:flex;justify-content:space-between;gap:10px;margin-top:12px;font:7px var(--mono);letter-spacing:.08em;color:#b9b8ac}
+.nezo-feature-foot{padding-top:12px}
+.nezo-feature-foot a{color:#171916;border-bottom:1px solid #92948a;padding-bottom:5px}
+.nezo-bottom{padding-top:15px;border-top:1px solid #b9b9ae}
+.nezo-bottom a{color:#252820}
+@media(max-width:1000px){.nezo-hero-grid{grid-template-columns:1fr .9fr;gap:30px}.nezo-intro h1{font-size:clamp(70px,9vw,105px)}.nezo-intro-bottom{flex-direction:column;align-items:flex-start;gap:18px}.nezo-screen-content strong{font-size:clamp(40px,6vw,68px)}}
+@media(max-width:760px){.hero-nezo{min-height:100svh;padding:98px 22px 18px}.nezo-top,.nezo-bottom{font-size:7px;letter-spacing:.07em}.nezo-top span:nth-child(2){display:none}.nezo-hero-grid{grid-template-columns:1fr;gap:34px;padding:44px 0 36px}.nezo-eyebrow{font-size:7px;margin-bottom:24px}.nezo-intro h1{font-size:clamp(78px,17vw,126px)}.nezo-intro-bottom{margin-top:24px;gap:16px}.nezo-intro-bottom p{font-size:11px;max-width:300px}.nezo-feature{max-width:520px;justify-self:center}.nezo-feature-screen{aspect-ratio:1.35;padding:14px}.nezo-screen-content strong{font-size:clamp(50px,12vw,78px)}.nezo-screen-content small,.nezo-screen-foot,.nezo-screen-bar{font-size:6px}.nezo-screen-rule{margin-top:20px}.nezo-feature-head,.nezo-feature-foot{font-size:7px}.nezo-bottom span:nth-child(2){display:none}}
+@media(max-width:390px){.hero-nezo{padding-left:18px;padding-right:18px}.nezo-intro h1{font-size:clamp(70px,17vw,82px)}.nezo-hero-grid{padding-top:38px;gap:30px}.nezo-feature-screen{aspect-ratio:1.22}.nezo-screen-content strong{font-size:48px}}

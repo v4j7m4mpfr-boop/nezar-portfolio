@@ -76,7 +76,7 @@ renderMore();
 $("#more-projects").addEventListener("click",()=>{
  const root=$("#extra-projects"),btn=$("#more-projects"),open=btn.getAttribute("aria-expanded")!=="true";
  btn.setAttribute("aria-expanded",String(open));root.hidden=!open;
- $(".more-projects span",btn).textContent=open?(lang==="en"?"SHOW LESS":"عرض أقل"):(lang==="en"?"EXPLORE MORE PROJECTS":"استكشف مشاريع أخرى");
+ $(".more-projects span",btn).textContent=open?"SHOW LESS":"EXPLORE MORE PROJECTS";
  if(open)root.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
 });
 const serviceCopy={
@@ -87,7 +87,7 @@ const serviceCopy={
 function setService(key){
  const item=serviceCopy[key];if(!item)return;
  $$(".service-tab").forEach(b=>{const active=b.dataset.service===key;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active))});
- const title=lang==="ar"?item.arTitle:item.title,text=lang==="ar"?item.arText:item.text;
+ const title=item.title,text=item.text;
  $("#service-display").innerHTML='<div class="service-visual project-shot shot-'+item.shot+'" role="img" aria-label="'+item.mockup+'"></div><div class="service-description"><h3>'+title+'</h3><p>'+text+'</p></div>';
 }
 $$(".service-tab").forEach(b=>b.addEventListener("click",()=>setService(b.dataset.service)));
@@ -100,7 +100,7 @@ addEventListener("scroll",()=>{
 },{passive:true});
 if("IntersectionObserver"in window&&!reduce){
  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in-view");io.unobserve(entry.target)}}),{threshold:.12});
- Array.from(document.querySelectorAll(".about-layout,.work-intro,.project-card,.expertise-heading,.services-layout,.tools-block,.contact-content")).forEach(el=>io.observe(el));
+ Array.from(document.querySelectorAll(".about-layout,.work-intro,.project-room,.expertise-heading,.services-layout,.tools-block,.contact-content")).forEach(el=>io.observe(el));
 }
 const navTargets=Array.from(document.querySelectorAll(".desktop-nav a")).map(a=>({link:a,section:document.querySelector(a.getAttribute("href"))})).filter(x=>x.section);
 if("IntersectionObserver"in window){

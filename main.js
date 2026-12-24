@@ -4,7 +4,7 @@ const $ = (s,root=document) => root.querySelector(s);
 const $$ = (s,root=document) => [...root.querySelectorAll(s)];
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const modal=$("#project-modal"), modalPanel=$("#modal-panel");
-let activeTrigger=null, menuOpen=false, lang="en";
+let activeTrigger=null, menuOpen=false;
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const yearNode=$("#year");
 if(yearNode) yearNode.textContent=new Date().getFullYear();
@@ -31,11 +31,13 @@ function artMarkup(p){
 function openProject(p,trigger){
  if(!p)return;
  activeTrigger=trigger||document.activeElement;
- const summary=lang==="ar"?(p.summaryAr||p.summary):p.summary;
- const note=lang==="ar"?(p.noteAr||p.note):p.note;
- const live=p.live ? '<a class="modal-visit" href="'+escapeHTML(p.live)+'" target="_blank" rel="noopener"><span>'+(lang==="ar"?"زيارة الموقع":"VISIT LIVE WEBSITE")+'</span></a>' : '<div class="modal-visit disabled"><span>'+(p.id==="senioro"?(lang==="ar"?"المتجر قريبًا — الصفحات متاحة عند إطلاق البراند":"COMING SOON — STORE PAGES OPEN AT BRAND LAUNCH"):(lang==="ar"?"المعاينة غير متاحة حاليًا":"WEBSITE PREVIEW NOT AVAILABLE YET"))+'</span><i>—</i></div>';
- modalPanel.innerHTML='<div class="modal-visual">'+artMarkup(p)+'</div><div class="modal-copy"><div class="modal-head"><div><span class="micro-label">'+(lang==="ar"?"المشروع / دراسة حالة":"PROJECT / CASE STUDY")+'</span><h2>'+escapeHTML(p.title)+'</h2></div><button class="modal-close" type="button" aria-label="'+(lang==="ar"?"إغلاق":"Close case study")+'">×</button></div><p class="modal-summary">'+escapeHTML(summary||"")+'</p><div class="modal-tags">'+(p.tags||[]).map(t=>'<span>'+escapeHTML(t)+'</span>').join("")+'</div><p class="modal-note">'+escapeHTML(note||"")+'</p>'+live+'</div>';
- modal.setAttribute("aria-label",p.title+(lang==="ar"?" — تفاصيل المشروع":" project case study"));modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");$(".modal-close",modalPanel).focus();
+ const summary=p.summary;
+ const note=p.note;
+ const live=p.live ? '<a class="modal-visit" href="'+escapeHTML(p.live)+'" target="_blank" rel="noopener"><span>'+"VISIT LIVE WEBSITE"+'</span></a>' : '<div class="modal-visit disabled"><span>'+(p.id==="senioro"?"COMING SOON — STORE PAGES OPEN AT BRAND LAUNCH":"WEBSITE PREVIEW NOT AVAILABLE YET")+'</span><i>—</i></div>';
+ modalPanel.innerHTML='<div class="modal-visual">'+artMarkup(p)+'</div><div class="modal-copy"><div class="modal-head"><div><span class="micro-label">'+"PROJECT / CASE STUDY"+'</span><h2>'+escapeHTML(p.title)+'</h2></div><button class="modal-close" type="button" aria-label="'+"Close case study"+'">×</button></div><p class="modal-summary">'+escapeHTML(summary||"")+'</p><div class="modal-tags">'+(p.tags||[]).map(t=>'<span>'+escapeHTML(t)+'</span>').join("")+'</div><p class="modal-note">'+escapeHTML(note||"")+'</p>'+live+'</div>';
+ const detail=(label,value)=>value?'<section class="case-detail"><span>'+label+'</span><p>'+escapeHTML(value)+'</p></section>':"";
+ const caseStudy='<div class="case-study-details">'+detail("THE CHALLENGE",p.challenge)+detail("THE APPROACH",p.approach)+detail("DELIVERABLES",p.deliverables)+detail("PROJECT STATUS",p.status)+'</div>';
+ modal.setAttribute("aria-label",p.title+" project case study");modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");$(".modal-close",modalPanel).focus();
  $(".modal-close",modalPanel).addEventListener("click",closeProject);
 }
 function closeProject(){
@@ -88,19 +90,6 @@ function setService(key){
  $("#service-display").innerHTML='<div class="service-visual project-shot shot-'+item.shot+'" role="img" aria-label="'+item.mockup+'"></div><div class="service-description"><h3>'+title+'</h3><p>'+text+'</p></div>';
 }
 $$(".service-tab").forEach(b=>b.addEventListener("click",()=>setService(b.dataset.service)));
-
-function setLanguage(next){
- lang=next;document.documentElement.lang=next;document.documentElement.dir=next==="ar"?"rtl":"ltr";
- $$("[data-en][data-ar]").forEach(el=>{const val=el.dataset[next];if(val!==undefined)el.innerHTML=val});
- $(".lang-toggle").textContent=next==="en"?"AR":"EN";
- $(".mobile-lang").textContent=next==="en"?"EN / AR":"AR / EN";
- const expanded=$("#more-projects").getAttribute("aria-expanded")==="true";
- $(".more-projects span").textContent=expanded?(next==="en"?"SHOW LESS":"عرض أقل"):(next==="en"?"EXPLORE MORE PROJECTS":"استكشف مشاريع أخرى");
- setService($(".service-tab.active")?.dataset.service||"landing");
-}
-function toggleLanguage(){setLanguage(lang==="en"?"ar":"en")}
-$(".lang-toggle").addEventListener("click",toggleLanguage);
-$(".mobile-lang").addEventListener("click",toggleLanguage);
 
 let lastY=window.scrollY;
 addEventListener("scroll",()=>{

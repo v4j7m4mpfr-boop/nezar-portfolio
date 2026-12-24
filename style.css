@@ -1790,3 +1790,63 @@ html{scroll-padding-top:86px}
 .site-footer{background:#08090a}
 @media(max-width:760px){.opening-architecture{min-height:94svh;padding:22px 20px 20px}.opening-meta{font-size:8px}.opening-meta span:nth-child(2){display:none}.architecture-stage{inset:15% 0 0}.arch-wall-back{left:16%;width:72%;height:66%;top:13%}.arch-wall-left{left:0;width:30%;height:66%;top:13%}.arch-wall-right{width:25%;height:66%;top:13%}.arch-frame-one{left:31%;width:31%;top:20%;height:48%}.arch-frame-two{left:65%;width:19%;top:25%;height:43%}.arch-caption{right:6%;top:15%;font-size:10px}.opening-content{min-height:65vh;padding-top:10vh}.opening-content h1{font-size:clamp(5.1rem,21vw,10rem);margin-bottom:4vh}.opening-kicker{font-size:8px}.opening-bottom{display:grid;grid-template-columns:1fr auto;align-items:end}.opening-bottom>span{display:none}.opening-bottom p{font-size:25px}.opening-bottom>a{font-size:8px}.opening-index{font-size:8px}.work-intro{display:block}.work-intro>p{margin-top:20px}.project-room{grid-template-columns:1fr;min-height:0}.room-visual{min-height:390px}.room-details{min-height:180px;padding:25px}.room-details strong{font-size:34px}.room-index,.room-bottom{left:20px}.room-index{top:20px}.room-bottom{bottom:20px}.room-statement{font-size:30px}.room-monogram{font-size:120px}.room-senioro .room-wordmark{font-size:90px}.room-nova .room-wordmark{font-size:56px}.about-layout{grid-template-columns:1fr;gap:25px}}
 @media(prefers-reduced-motion:reduce){.project-room:hover .room-visual:before{transform:none}.arch-wall,.arch-frame,.arch-shadow{transition:none!important}}
+
+
+/* Art-directed project environments — actual portfolio screenshots lead */
+.opening-architecture{min-height:100svh;background:#e8e5dc;padding:28px clamp(22px,5vw,76px) 22px}
+.architecture-stage{inset:7% 0 0;background:radial-gradient(ellipse at 53% 40%,#fff9 0,transparent 36%),linear-gradient(180deg,#e9e6dc 0%,#d5d2c8 78%,#b8b5ac 100%)}
+.architecture-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 0 27%,#fff4 27.1% 27.5%,transparent 27.6%),linear-gradient(90deg,transparent 0 73%,#7d7c7430 73.1% 73.35%,transparent 73.4%);opacity:.65}
+.arch-wall-back{left:22%;top:9%;width:57%;height:76%;background:linear-gradient(100deg,#c9c6bc 0%,#f2efe6 44%,#d8d5cb 100%);clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);box-shadow:inset 18px 0 30px #7772,0 30px 70px #34352e18}
+.arch-wall-left{left:0;top:9%;width:29%;height:76%;background:linear-gradient(105deg,#a9a69d,#d4d1c8 70%);clip-path:polygon(0 0,100% 12%,100% 100%,0 100%)}
+.arch-wall-right{right:0;top:9%;width:24%;height:76%;background:linear-gradient(90deg,#c6c3b9,#e9e6dd);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.arch-frame-one{left:32%;top:17%;width:24%;height:61%;border:clamp(14px,2vw,30px) solid #aaa79e;background:linear-gradient(140deg,#222722 0%,#111713 58%,#343a32 100%);box-shadow:0 28px 55px #16191330,inset 0 0 0 1px #f8f6ec}
+.arch-frame-two{left:59%;top:23%;width:16%;height:55%;border:clamp(9px,1.3vw,20px) solid #c1beb4;background:linear-gradient(140deg,#edeae1,#b6b4aa);box-shadow:0 20px 45px #16191322}
+.arch-floor{height:24%;background:linear-gradient(180deg,#d1cec4,#aaa79e);clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)}
+.arch-light{top:0;left:36%;width:42%;height:64%;background:linear-gradient(120deg,#fff9,#fff0 65%);filter:blur(48px);opacity:.7}
+.arch-shadow{left:20%;bottom:8%;width:68%;height:13%;filter:blur(34px);opacity:.25}
+.arch-caption{right:8%;top:14%;font:600 10px/1.35 var(--mono);letter-spacing:.18em;color:#77756d}
+.opening-content h1{font-size:clamp(6.5rem,18vw,18rem);letter-spacing:-.11em;text-shadow:0 2px 0 #fff5}
+.opening-content{min-height:72vh}
+.opening-bottom p{font-size:clamp(24px,3.4vw,44px)}
+.opening-period{color:#a7c84f}
+.room-visual{min-height:clamp(420px,56vw,660px);padding:0;justify-content:center;align-items:center}
+.room-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0004,transparent 25%,transparent 60%,#0008);pointer-events:none;z-index:1}
+.room-shot{position:absolute;inset:0;z-index:0;background:transparent!important;padding:clamp(34px,6vw,82px);display:flex;align-items:center;justify-content:center}
+.room-shot:before{width:100%;height:100%;max-height:none;aspect-ratio:auto;background-size:300% auto;background-repeat:no-repeat;border-radius:2px;box-shadow:0 35px 90px #0008;transform:perspective(1300px) rotateY(-4deg) rotateX(1deg) scale(.96);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .9s;filter:saturate(.9)}
+.project-room:hover .room-shot:before{transform:perspective(1300px) rotateY(0) rotateX(0) scale(1);filter:saturate(1.08)}
+.room-index,.room-bottom,.room-statement{z-index:3;text-shadow:0 2px 16px #0008}
+.room-monogram,.room-wordmark{z-index:2;text-shadow:0 8px 40px #0006}
+.room-details{padding:clamp(24px,3vw,42px);min-height:100%}
+.room-details strong{font-size:clamp(30px,3.3vw,52px)}
+.room-details em{max-width:260px}
+.room-mj .room-visual:before{background:radial-gradient(ellipse at 68% 36%,#59645b,#171c19 62%,#080b09)}
+.room-mj .room-monogram{font-size:clamp(110px,17vw,240px);letter-spacing:-.12em}
+.room-mj .room-statement{font-size:clamp(28px,4vw,58px)}
+.room-senioro .room-visual:before{background:linear-gradient(130deg,#6f202e,#310d18)}
+.room-iron .room-visual:before{background:linear-gradient(135deg,#191b19,#080908)}
+.room-nova .room-visual:before{background:linear-gradient(130deg,#124d54,#071f2b)}
+.room-senioro .room-shot:before{background-color:#3d111d}
+.room-iron .room-shot:before{background-color:#0a0b09}
+.room-nova .room-shot:before{background-color:#0b2930}
+.room-senioro .room-details{background:#eee8dc}
+.room-iron .room-details{background:#20221e}
+.room-nova .room-details{background:#102a32}
+.about-section{padding-top:clamp(70px,8vw,120px)}
+.expertise-section{background:#e8e5dc}
+.contact-section{background:#101112}
+@media(max-width:760px){
+ .opening-architecture{min-height:96svh;padding:20px 18px 18px}
+ .architecture-stage{inset:13% 0 0}
+ .arch-wall-back{left:13%;width:74%;top:13%;height:66%}
+ .arch-wall-left{width:29%;top:13%;height:66%}
+ .arch-wall-right{width:22%;top:13%;height:66%}
+ .arch-frame-one{left:28%;top:21%;width:34%;height:49%}
+ .arch-frame-two{left:65%;top:27%;width:18%;height:43%}
+ .opening-content{min-height:68vh}
+ .opening-content h1{font-size:clamp(5.2rem,20vw,9rem)}
+ .room-visual{min-height:410px}
+ .room-shot{padding:28px 20px}
+ .room-shot:before{transform:none}
+ .room-details{min-height:190px}
+}
+@media(prefers-reduced-motion:reduce){.room-shot:before{transition:none;transform:none}}

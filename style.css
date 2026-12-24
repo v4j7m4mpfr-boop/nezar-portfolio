@@ -1437,3 +1437,37 @@
  .hero-signal .hero-description{max-width:300px}
 }
 @media(prefers-reduced-motion:reduce){.signal-art,.signal-orbit{transition:none}}
+
+/* CREATIVE DIRECTION 03 — IMPACT / sculptural editorial */
+.hero-director{position:relative;isolation:isolate;min-height:100svh;min-height:max(760px,100svh);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:112px var(--gutter) 24px;background:#11110f;color:#f0eee7}
+.hero-director:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 77% 48%,rgba(255,72,35,.17),transparent 34%),linear-gradient(120deg,#11110f 0 58%,#191713 100%)}
+.director-grid{position:absolute;inset:0;z-index:-1;opacity:.17;background-image:linear-gradient(rgba(240,238,231,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(240,238,231,.12) 1px,transparent 1px);background-size:90px 90px;mask-image:linear-gradient(100deg,transparent 4%,#000 100%)}
+.director-top,.director-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;font:8px var(--mono);letter-spacing:.16em;color:#aaa69a}
+.director-top{padding-bottom:16px;border-bottom:1px solid rgba(240,238,231,.2)}
+.director-mark{font:800 24px/.8 var(--display);letter-spacing:-.12em;color:#f0eee7}.director-mark span{font:9px var(--mono);vertical-align:top;margin-left:4px}
+.director-main{width:100%;max-width:1600px;margin:auto;flex:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);align-items:center;gap:clamp(25px,5vw,80px);padding:50px 0 54px}
+.director-copy{position:relative;z-index:3}.director-kicker{display:flex;align-items:center;gap:12px;margin:0 0 30px;color:#b6b1a5;font:8px var(--mono);letter-spacing:.17em}.director-kicker i{display:block;width:7px;height:7px;background:#ff5635;border-radius:50%;box-shadow:0 0 15px #ff5635}
+.director-copy h1{margin:0;font:800 clamp(92px,13.4vw,205px)/.75 var(--display);letter-spacing:-.115em;text-transform:uppercase;color:#f0eee7}
+.director-copy h1 span{color:#ff5635;display:inline-block}
+.director-lower{display:flex;align-items:flex-end;gap:36px;margin-top:42px}
+.director-lower>p{max-width:260px;margin:0;color:#aaa69a;font-size:13px;line-height:1.8}
+.director-actions{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.director-cta{display:flex;align-items:center;gap:36px;padding:16px 18px;background:#ff5635;color:#17120f;font:8px var(--mono);letter-spacing:.12em;transition:transform .25s,background .25s}
+.director-cta:hover{transform:translateY(-3px);background:#ff7458}.director-cta b{font-size:17px;font-weight:400}
+.director-contact{font:8px var(--mono);letter-spacing:.12em;color:#d1cbbd;border-bottom:1px solid #655e51;padding-bottom:7px}.director-contact b{color:#ff5635;margin-left:8px;font-size:13px;font-weight:400}
+.director-object{position:relative;justify-self:center;width:min(100%,560px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate}
+.director-object:before{content:"";position:absolute;inset:9%;border:1px solid rgba(255,255,255,.12);border-radius:50%}
+.director-object:after{content:"";position:absolute;inset:18%;border:1px dashed rgba(255,86,53,.5);border-radius:50%;transform:rotate(-24deg)}
+.object-disc{position:relative;z-index:2;width:58%;aspect-ratio:1;border-radius:44% 56% 53% 47% / 47% 42% 58% 53%;display:grid;place-items:center;background:radial-gradient(circle at 30% 22%,#ffb09b 0,#ff704f 13%,#e83e24 39%,#7c2119 74%,#281512 100%);box-shadow:inset -25px -35px 60px rgba(0,0,0,.55),inset 12px 10px 24px rgba(255,255,255,.32),0 35px 90px rgba(0,0,0,.42),0 0 90px rgba(255,74,43,.18);transform:rotate(-18deg);animation:directorFloat 8s ease-in-out infinite}
+.object-disc:before{content:"";position:absolute;inset:13%;border:1px solid rgba(255,231,219,.38);border-radius:inherit}
+.object-disc span{font:800 clamp(130px,20vw,260px)/.8 var(--display);letter-spacing:-.16em;color:#211411;text-shadow:0 2px 1px rgba(255,255,255,.18);transform:translateX(-8%) rotate(18deg)}
+.object-orbit{position:absolute;z-index:3;left:50%;top:50%;width:105%;height:38%;border:1px solid rgba(255,86,53,.8);border-radius:50%;transform:translate(-50%,-50%) rotate(-32deg);box-shadow:0 0 18px rgba(255,86,53,.12)}
+.object-orbit-b{width:112%;height:68%;border-color:rgba(240,238,231,.26);transform:translate(-50%,-50%) rotate(56deg);border-style:dashed}
+.object-glint{position:absolute;z-index:4;width:12px;height:12px;border-radius:50%;background:#fff0e8;box-shadow:0 0 18px 7px rgba(255,122,91,.65);top:21%;right:23%}
+.object-label{position:absolute;z-index:5;font:7px var(--mono);letter-spacing:.16em;color:#c9c1b3}.object-label-top{top:7%;left:6%}.object-label-side{right:0;top:49%;writing-mode:vertical-rl}.object-index{position:absolute;bottom:7%;left:7%;font:800 28px var(--display);letter-spacing:-.08em;color:#ff5635}.object-index span{color:#8f897d;font:10px var(--mono);margin:0 7px}
+.director-bottom{padding-top:15px;border-top:1px solid rgba(240,238,231,.2);color:#8f8a7e}.director-bottom a{color:#e7e2d7}.director-bottom b{color:#ff5635;font-size:14px;margin-left:8px;font-weight:400}
+@keyframes directorFloat{0%,100%{transform:translateY(0) rotate(-18deg)}50%{transform:translateY(-13px) rotate(-12deg)}}
+@media(max-width:1050px){.director-main{grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:18px}.director-copy h1{font-size:clamp(82px,12vw,132px)}.director-lower{flex-direction:column;align-items:flex-start;gap:22px}.director-object{width:100%}}
+@media(max-width:760px){.hero-director{min-height:100svh;padding:100px 22px 18px}.director-top,.director-bottom{font-size:7px;letter-spacing:.09em}.director-top span:nth-child(2){display:none}.director-main{grid-template-columns:1fr;gap:20px;padding:45px 0 28px}.director-kicker{font-size:7px;margin-bottom:24px}.director-copy h1{font-size:clamp(78px,17vw,128px);line-height:.79}.director-lower{margin-top:26px;gap:18px}.director-lower>p{font-size:11px;max-width:310px}.director-actions{flex-direction:row;align-items:center;gap:18px;flex-wrap:wrap}.director-cta{padding:14px 14px;gap:22px;font-size:7px}.director-contact{font-size:7px}.director-object{width:min(76%,360px);margin:0 auto}.object-label-top{left:0}.object-label-side{right:-4%}.object-index{font-size:22px}.director-bottom span:nth-child(2){display:none}}
+@media(max-width:390px){.hero-director{padding-left:18px;padding-right:18px}.director-main{padding-top:38px;gap:16px}.director-copy h1{font-size:clamp(70px,17vw,80px)}.director-object{width:72%}.director-lower>p{max-width:280px}}
+@media(prefers-reduced-motion:reduce){.object-disc{animation:none}}

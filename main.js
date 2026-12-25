@@ -9,18 +9,6 @@
 
   document.querySelector("#year").textContent = new Date().getFullYear();
 
-  const backToTop = document.querySelector(".back-to-top");
-  const hero = document.querySelector(".hero");
-  if (backToTop && hero && "IntersectionObserver" in window) {
-    const heroObserver = new IntersectionObserver(([entry]) => {
-      backToTop.classList.toggle("is-visible", !entry.isIntersecting);
-    }, { threshold: 0.08 });
-    heroObserver.observe(hero);
-  } else if (backToTop) {
-    const updateBackToTop = () => backToTop.classList.toggle("is-visible", window.scrollY > 240);
-    window.addEventListener("scroll", updateBackToTop, { passive: true });
-    updateBackToTop();
-  }
 
   menuButton.addEventListener("click", () => menu.showModal());
   menu.querySelector("[data-close]").addEventListener("click", () => menu.close());

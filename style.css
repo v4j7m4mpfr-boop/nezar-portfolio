@@ -1566,3 +1566,49 @@ dialog::backdrop { background: #000b; }
 @media (prefers-reduced-motion: reduce) {
   .contact-option, .contact-option-mark { transition: none; }
 }
+
+
+/* Contact app marks — recognizable, tactile brand icons */
+.contact-option { gap: 16px; }
+.contact-option-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.035));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 8px 22px rgba(0,0,0,.16);
+  transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease;
+}
+.contact-option-icon svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.whatsapp-icon { color: #7de2a0; }
+.whatsapp-icon svg path:last-child { fill: currentColor; stroke: none; }
+.instagram-icon { color: #f3a1c5; }
+.instagram-icon svg { overflow: visible; }
+.instagram-icon .instagram-dot { fill: currentColor; stroke: none; }
+.contact-option:hover .contact-option-icon {
+  transform: translateY(-3px) rotate(-4deg);
+  border-color: rgba(255,255,255,.42);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 12px 28px rgba(0,0,0,.24);
+}
+.contact-option:hover .whatsapp-icon { color: #9af0b8; }
+.contact-option:hover .instagram-icon { color: #ffb5d2; }
+@media (max-width: 760px) {
+  .contact-option { gap: 13px; }
+  .contact-option-icon { flex-basis: 48px; width: 48px; height: 48px; border-radius: 14px; }
+  .contact-option-icon svg { width: 24px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-option-icon { transition: none; }
+}

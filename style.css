@@ -1273,3 +1273,57 @@ dialog::backdrop { background: #000b; }
 @media (prefers-reduced-motion: reduce) {
   .archive-card, .archive-card img { transition: none; }
 }
+
+
+/* More Projects — true square tiles, two per row */
+.archive-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+.archive-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 1 / 1;
+  padding: clamp(13px, 2vw, 22px);
+  isolation: isolate;
+  border-radius: 15px;
+  background: #11130f;
+}
+.archive-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(8,10,8,0) 35%, rgba(8,10,8,.28) 58%, rgba(8,10,8,.92) 100%);
+}
+.archive-card img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.archive-card strong {
+  margin: 0;
+  color: #f2f0e7;
+  font-size: clamp(18px, 2.4vw, 29px);
+  line-height: 1.05;
+}
+.archive-card small {
+  margin: 7px 0 0;
+  color: rgba(242,240,231,.72);
+  font-size: clamp(7px, .8vw, 9px);
+}
+@media (max-width: 600px) {
+  .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .archive-card { padding: 11px; border-radius: 11px; }
+  .archive-card strong { font-size: clamp(16px, 4.5vw, 20px); }
+  .archive-card small { font-size: 7px; line-height: 1.35; }
+}

@@ -121,13 +121,28 @@
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        entry.target.animate(
-          [{ opacity: .65, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }],
-          { duration: 420, easing: "cubic-bezier(.2,.7,.2,1)" }
-        );
+        if (entry.target.matches(".about-photo")) {
+          const portrait = entry.target.querySelector("img");
+          entry.target.animate(
+            [
+              { opacity: 0, clipPath: "inset(0 0 100% 0)", transform: "translateY(24px)" },
+              { opacity: 1, clipPath: "inset(0 0 0 0)", transform: "translateY(0)" }
+            ],
+            { duration: 1050, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" }
+          );
+          if (portrait) portrait.animate(
+            [{ transform: "scale(1.09)" }, { transform: "scale(1)" }],
+            { duration: 1450, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" }
+          );
+        } else {
+          entry.target.animate(
+            [{ opacity: .65, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }],
+            { duration: 420, easing: "cubic-bezier(.2,.7,.2,1)" }
+          );
+        }
         observer.unobserve(entry.target);
       });
     }, { threshold: .12 });
-    document.querySelectorAll(".feature, .nova-feature, .about-copy, .service-list, .contact h2").forEach(node => observer.observe(node));
+    document.querySelectorAll(".feature, .nova-feature, .about-photo, .about-copy, .service-list, .contact h2").forEach(node => observer.observe(node));
   }
 })();

@@ -332,3 +332,85 @@ dialog::backdrop { background: #000b; }
   .section-line .section-note { font-size: 7px; letter-spacing: .09em; text-align: right; }
   .feature-caption small, .nova-copy small { font-size: 8px; letter-spacing: .13em; }
 }
+
+
+/* Clean title system — no section counters */
+.hero-index {
+  gap: 0;
+  color: #d5d4ca;
+  font-size: 10px;
+  letter-spacing: .22em;
+}
+.hero-index .meta-label {
+  margin: 0;
+  color: #e8e6dd;
+  font: 500 10px/1 var(--sans);
+  letter-spacing: .22em;
+}
+.hero-index .meta-rule {
+  width: 48px;
+  margin-left: 17px;
+  background: var(--lime);
+  opacity: .75;
+}
+.section-line h2 {
+  position: relative;
+  gap: 0;
+  color: var(--white);
+  font: 500 11px/1.2 var(--sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.section-line h2::before,
+.section-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  margin-right: 12px;
+  background: var(--lime);
+  vertical-align: middle;
+}
+.section-line .meta-label {
+  color: var(--white);
+  font: 500 11px/1.2 var(--sans);
+  letter-spacing: .2em;
+}
+.section-line .section-note {
+  font-size: 9px;
+  letter-spacing: .17em;
+}
+.feature-caption small,
+.nova-copy small {
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+.archive summary {
+  font: 500 11px/1.2 var(--sans);
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.archive summary small { display: none; }
+.section-kicker {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font: 500 10px/1.2 var(--sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.about-copy .section-kicker { margin-bottom: 24px; }
+.services .section-line h2::before { margin-right: 12px; }
+.contact .section-kicker { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .hero-index .meta-label { font-size: 9px; letter-spacing: .18em; }
+  .hero-index .meta-rule { width: 30px; margin-left: 12px; }
+  .section-line h2,
+  .section-line .meta-label { font-size: 9px; letter-spacing: .16em; }
+  .section-line h2::before,
+  .section-kicker::before { width: 15px; margin-right: 8px; }
+  .section-line .section-note { font-size: 7px; letter-spacing: .1em; }
+  .feature-caption small,
+  .nova-copy small { font-size: 8px; letter-spacing: .12em; }
+  .about-copy .section-kicker { margin-bottom: 15px; }
+}

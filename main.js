@@ -63,7 +63,7 @@
     });
     copy.append(meta, element("p", "", project.note));
     if (project.live) {
-      const link = element("a", "case-link", project.live.startsWith("projects/") ? "OPEN PROJECT ↗" : "VISIT WEBSITE ↗");
+      const link = element("a", "case-link", project.live.startsWith("projects/") ? "OPEN PROJECT" : "VISIT WEBSITE");
       link.href = project.live;
       link.target = "_blank";
       link.rel = "noopener noreferrer";

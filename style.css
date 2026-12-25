@@ -597,56 +597,31 @@ dialog::backdrop { background: #000b; }
 }
 
 
-/* Floating back-to-top control */
-.back-to-top {
-  position: fixed;
-  right: clamp(18px, 3vw, 42px);
-  bottom: clamp(18px, 3vw, 34px);
-  z-index: 20;
+
+/* Footer back-to-top link */
+.footer > .text-link[href="#top"] {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
-  min-height: 48px;
-  padding: 0 18px 0 13px;
-  border: 1px solid rgba(255,255,255,.3);
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 17px;
+  border: 1px solid rgba(255,255,255,.27);
   border-radius: 999px;
-  background: linear-gradient(125deg, rgba(255,255,255,.2), rgba(255,255,255,.07)), rgba(15,17,15,.72);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 10px 30px rgba(0,0,0,.28);
-  color: #f5f3eb;
-  font: 600 9px/1 var(--sans);
-  letter-spacing: .15em;
-  text-decoration: none;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity .28s ease, transform .28s ease, visibility .28s ease, border-color .28s ease, background .28s ease;
+  background: linear-gradient(125deg, rgba(255,255,255,.16), rgba(255,255,255,.045));
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+  transition: border-color .25s ease, background .25s ease, transform .25s ease;
 }
-.back-to-top.is-visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
+.footer > .text-link[href="#top"]:hover {
+  border-color: rgba(255,255,255,.5);
+  background: linear-gradient(125deg, rgba(255,255,255,.23), rgba(255,255,255,.075));
+  transform: translateY(-2px);
 }
-.back-to-top > span:first-child {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 1px solid rgba(197,239,55,.55);
-  border-radius: 50%;
+.footer > .text-link[href="#top"] span {
   color: var(--lime);
-  font: 16px/1 var(--sans);
-}
-.back-to-top:hover {
-  border-color: rgba(255,255,255,.58);
-  background: linear-gradient(125deg, rgba(255,255,255,.27), rgba(255,255,255,.1)), rgba(15,17,15,.82);
-}
-@media (max-width: 600px) {
-  .back-to-top { right: 15px; bottom: 15px; min-height: 44px; padding-right: 14px; font-size: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .back-to-top { transition: none; }
+  .footer > .text-link[href="#top"] { transition: none; }
 }

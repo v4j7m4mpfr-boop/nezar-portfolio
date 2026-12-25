@@ -976,3 +976,20 @@ dialog::backdrop { background: #000b; }
   .feature-caption .round-arrow,
   .feature-caption .round-arrow::after { transition: none; }
 }
+
+
+.feature-caption .round-arrow svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.feature-button:hover .feature-caption .round-arrow svg,
+.feature-button:focus-visible .feature-caption .round-arrow svg {
+  transform: translate(1px,-1px);
+}

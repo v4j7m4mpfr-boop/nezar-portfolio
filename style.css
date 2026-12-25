@@ -238,3 +238,97 @@ dialog::backdrop { background: #000b; }
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
+
+/* Editorial micro-typography refinement */
+.hero-index {
+  gap: 0;
+  align-items: center;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.hero-index .meta-number,
+.section-line .meta-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--lime);
+  font: 10px/1 var(--mono);
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.hero-index .meta-number i,
+.section-line .meta-number i {
+  color: #77796e;
+  font-style: normal;
+}
+.hero-index .meta-label {
+  margin-left: 13px;
+  color: #d6d5cc;
+  font-size: 9px;
+  letter-spacing: .2em;
+}
+.hero-index .meta-rule {
+  display: block;
+  width: clamp(30px, 5vw, 74px);
+  height: 1px;
+  margin-left: 15px;
+  background: linear-gradient(90deg, var(--lime), transparent);
+}
+.section-line {
+  min-height: 58px;
+  padding: 16px 0 18px;
+}
+.section-line h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .17em;
+}
+.section-line .meta-number {
+  font-size: 10px;
+}
+.section-line .meta-label {
+  color: #e5e3da;
+  font: 10px/1.4 var(--mono);
+  letter-spacing: .16em;
+}
+.section-line .section-note {
+  font-size: 9px;
+  letter-spacing: .15em;
+  color: #77796f;
+}
+.feature-caption small,
+.nova-copy small {
+  font-size: 8px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.feature-caption strong {
+  letter-spacing: -.045em;
+}
+.archive summary {
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+.archive summary small {
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+@media (max-width: 600px) {
+  .hero-index { font-size: 8px; }
+  .hero-index .meta-number,
+  .section-line .meta-number { font-size: 9px; }
+  .hero-index .meta-label { font-size: 8px; letter-spacing: .15em; }
+  .hero-index .meta-rule { width: 24px; margin-left: 10px; }
+  .section-line { align-items: baseline; gap: 10px; }
+  .section-line h2 { gap: 8px; font-size: 9px; }
+  .section-line .meta-label { font-size: 9px; letter-spacing: .12em; }
+  .section-line .section-note { font-size: 7px; letter-spacing: .09em; text-align: right; }
+  .feature-caption small, .nova-copy small { font-size: 8px; letter-spacing: .13em; }
+}

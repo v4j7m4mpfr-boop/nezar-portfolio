@@ -485,7 +485,7 @@ dialog::backdrop { background: #000b; }
 .scroll-cue {
   left: 50%;
   right: auto;
-  bottom: 31%;
+  bottom: 22%;
   transform: translateX(-50%);
 }
 .scroll-cue:hover {
@@ -495,7 +495,7 @@ dialog::backdrop { background: #000b; }
   .scroll-cue {
     left: 50%;
     right: auto;
-    bottom: 25%;
+    bottom: 15%;
     transform: translateX(-50%);
   }
   .scroll-cue:hover {

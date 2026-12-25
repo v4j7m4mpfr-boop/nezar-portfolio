@@ -479,3 +479,26 @@ dialog::backdrop { background: #000b; }
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue, .scroll-cue .scroll-cue-arrow { transition: none; }
 }
+
+
+/* Center the hero scroll cue just below the visual midpoint */
+.scroll-cue {
+  left: 50%;
+  right: auto;
+  bottom: 31%;
+  transform: translateX(-50%);
+}
+.scroll-cue:hover {
+  transform: translate(-50%, -3px);
+}
+@media (max-width: 600px) {
+  .scroll-cue {
+    left: 50%;
+    right: auto;
+    bottom: 25%;
+    transform: translateX(-50%);
+  }
+  .scroll-cue:hover {
+    transform: translate(-50%, -3px);
+  }
+}

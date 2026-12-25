@@ -1209,3 +1209,67 @@ dialog::backdrop { background: #000b; }
 @media (prefers-reduced-motion: reduce) {
   .feature-button { transition: none; }
 }
+
+
+/* More Projects — compact, standard project cards */
+.archive-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 8px;
+}
+.archive-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px 8px 13px;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid rgba(235,238,224,.13);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)), #11130f;
+  transition: transform .35s ease, border-color .3s ease, background .3s ease;
+}
+.archive-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(197,239,55,.35);
+  background: #141710;
+}
+.archive-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 0 12px;
+  border-radius: 8px;
+  object-fit: cover;
+  filter: saturate(.88);
+  transition: filter .35s ease, transform .45s ease;
+}
+.archive-card:hover img { filter: saturate(1.05); }
+.archive-card strong {
+  display: block;
+  margin: 0 3px;
+  color: var(--white);
+  font-size: clamp(17px, 1.65vw, 23px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+.archive-card small {
+  display: block;
+  margin: 6px 3px 0;
+  color: var(--muted);
+  font: 8px/1.45 var(--mono);
+  letter-spacing: .08em;
+}
+@media (max-width: 900px) {
+  .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+}
+@media (max-width: 600px) {
+  .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .archive-card { padding: 6px 6px 10px; border-radius: 11px; }
+  .archive-card img { aspect-ratio: 1.45; margin-bottom: 9px; border-radius: 7px; }
+  .archive-card strong { font-size: 17px; }
+  .archive-card small { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .archive-card, .archive-card img { transition: none; }
+}

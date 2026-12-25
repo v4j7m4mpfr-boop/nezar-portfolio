@@ -1,114 +1,133 @@
 (() => {
-"use strict";
-const $ = (s,root=document) => root.querySelector(s);
-const $$ = (s,root=document) => [...root.querySelectorAll(s)];
-const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const modal=$("#project-modal"), modalPanel=$("#modal-panel");
-let activeTrigger=null, menuOpen=false;
-const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const yearNode=$("#year");
-if(yearNode) yearNode.textContent=new Date().getFullYear();
+  "use strict";
+  const menu = document.querySelector("#menu-dialog");
+  const menuButton = document.querySelector(".menu-button");
+  const caseDialog = document.querySelector("#case-dialog");
+  const caseContent = document.querySelector("#case-content");
+  const projects = new Map(window.STUDIO_PROJECTS.map(project => [project.id, project]));
+  let caseTrigger = null;
 
-function setMenu(open){
- const menu=$("#mobile-menu"), btn=$(".menu-toggle");
- menuOpen=open; menu.classList.toggle("open",open); document.body.classList.toggle("menu-open",open);
- btn.setAttribute("aria-expanded",String(open));
- if(open) $(".mobile-menu-close").focus(); else btn.focus();
-}
-$(".menu-toggle").addEventListener("click",()=>setMenu(!menuOpen));
-$(".mobile-menu-close").addEventListener("click",()=>setMenu(false));
-$$(".mobile-menu a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+  document.querySelector("#year").textContent = new Date().getFullYear();
 
-const projectById=id=>[...(window.PROJECTS||[]),...(window.MORE_PROJECTS||[])].find(p=>p.id===id);
-function artMarkup(p){
- if(p.imageTile) return '<div class="project-art project-shot shot-'+escapeHTML(p.imageTile)+'" role="img" aria-label="'+escapeHTML(p.title)+' website screenshot"></div>';
- if(p.art==="nova") return '<div class="project-art art-nova"><div class="art-window"><div class="window-bar"><i></i><i></i><i></i><b>NOVA DENTAL</b></div><div class="nova-preview"><small>YOUR SMILE, REIMAGINED.</small><strong>CONFIDENCE<br>STARTS HERE.</strong><i></i></div></div></div>';
- if(p.art==="iron") return '<div class="project-art art-iron"><span class="iron-mark">IRON<span>.</span></span><strong>BUILT<br>NOT BORN.</strong><small>STRENGTH · DISCIPLINE · POWER</small></div>';
- if(p.art==="senioro") return '<div class="project-art art-senioro"><span class="senioro-serif">senioro</span><span class="senioro-sub">THE ART OF GIFTING</span></div>';
- if(p.art==="mj") return '<div class="project-art art-mj"><span class="mj-monogram">MJ<span>.</span></span><strong>WE TURN<br>MOMENTS INTO<br><em>MEMORIES.</em></strong><small>EVENTS · EXPERIENCES · MEMORIES</small></div>';
- return '<div class="project-art extra-art">'+escapeHTML(p.artText||p.title)+'</div>';
-}
-function openProject(p,trigger){
- if(!p)return;
- activeTrigger=trigger||document.activeElement;
- const summary=p.summary;
- const note=p.note;
- const live=p.live ? '<a class="modal-visit" href="'+escapeHTML(p.live)+'" target="_blank" rel="noopener"><span>'+"VISIT LIVE WEBSITE"+'</span></a>' : '<div class="modal-visit disabled"><span>'+(p.id==="senioro"?"COMING SOON — STORE PAGES OPEN AT BRAND LAUNCH":"WEBSITE PREVIEW NOT AVAILABLE YET")+'</span><i>—</i></div>';
- const detail=(label,value)=>value?'<section class="case-detail"><span>'+label+'</span><p>'+escapeHTML(value)+'</p></section>':"";
- const caseStudy='<div class="case-study-details">'+detail("THE CHALLENGE",p.challenge)+detail("THE APPROACH",p.approach)+detail("DELIVERABLES",p.deliverables)+detail("PROJECT STATUS",p.status)+'</div>';
- modalPanel.innerHTML='<div class="modal-visual">'+artMarkup(p)+'</div><div class="modal-copy"><div class="modal-head"><div><span class="micro-label">PROJECT / CASE STUDY</span><h2>'+escapeHTML(p.title)+'</h2></div><button class="modal-close" type="button" aria-label="Close case study">×</button></div><p class="modal-summary">'+escapeHTML(summary||"")+'</p><div class="modal-tags">'+(p.tags||[]).map(t=>'<span>'+escapeHTML(t)+'</span>').join("")+'</div>'+caseStudy+'<p class="modal-note">'+escapeHTML(note||"")+'</p>'+live+'</div>'
+  menuButton.addEventListener("click", () => menu.showModal());
+  menu.querySelector("[data-close]").addEventListener("click", () => menu.close());
+  menu.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => menu.close());
+  });
+  menu.addEventListener("close", () => {
+    if (!location.hash || location.hash === "#home") menuButton.focus({ preventScroll: true });
+  });
 
- modal.setAttribute("aria-label",p.title+" project case study");modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");$(".modal-close",modalPanel).focus();
- $(".modal-close",modalPanel).addEventListener("click",closeProject);
-}
-function closeProject(){
- if(!modal.classList.contains("open"))return;
- modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");
- if(activeTrigger&&activeTrigger.focus)activeTrigger.focus();
-}
-$("#projects").addEventListener("click",e=>{const card=e.target.closest("[data-project]");if(card)openProject(projectById(card.dataset.project),card)});
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
 
-addEventListener("keydown",e=>{
- if(e.key==="Escape"){closeProject();if(menuOpen)setMenu(false);return;}
- if(e.key==="Tab"&&modal.classList.contains("open")){
-  const items=Array.from(modalPanel.querySelectorAll('button:not([disabled]),a[href], [tabindex]:not([tabindex="-1"])')).filter(el=>el.offsetParent!==null);
-  if(!items.length)return;
-  const first=items[0],last=items[items.length-1];
-  if(!modalPanel.contains(document.activeElement)){e.preventDefault();first.focus();}
-  else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
- }
- if(e.key==="Tab"&&menuOpen){
-  const menu=$("#mobile-menu"),items=Array.from(menu.querySelectorAll('a[href],button:not([disabled])')).filter(el=>el.offsetParent!==null);
-  if(!items.length)return;
-  const first=items[0],last=items[items.length-1];
-  if(!menu.contains(document.activeElement)){e.preventDefault();first.focus();}
-  else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
- }
-});
-function renderMore(){
- const root=$("#extra-projects");
- root.innerHTML=(window.MORE_PROJECTS||[]).map(p=>'<button class="extra-card" type="button" data-project="'+escapeHTML(p.id)+'"><span class="extra-art">'+escapeHTML(p.artText)+'</span><strong>'+escapeHTML(p.title)+'</strong><small>'+escapeHTML(p.category)+'</small></button>').join("");
- root.addEventListener("click",e=>{const card=e.target.closest("[data-project]");if(card)openProject(projectById(card.dataset.project),card)});
-}
-renderMore();
-$("#more-projects").addEventListener("click",()=>{
- const root=$("#extra-projects"),btn=$("#more-projects"),open=btn.getAttribute("aria-expanded")!=="true";
- btn.setAttribute("aria-expanded",String(open));root.hidden=!open;
- $(".more-projects span",btn).textContent=open?"SHOW LESS":"EXPLORE MORE PROJECTS";
- if(open)root.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
-});
-const serviceCopy={
- landing:{title:"Landing Pages",arTitle:"صفحات الهبوط",text:"Focused pages designed to introduce an offer, communicate value and guide visitors toward one clear action.",arText:"صفحات مركزة تقدم عرضك، وتوضح قيمته، وتوجه الزوار نحو خطوة واضحة.",shot:"nova",mockup:"NovaDental landing page mockup"},
- business:{title:"Business Websites",arTitle:"مواقع الشركات",text:"Complete websites that tell your brand story, present your services and make it easy for customers to connect.",arText:"مواقع متكاملة تحكي قصة علامتك التجارية، وتعرض خدماتك، وتسهل تواصل العملاء معك.",shot:"iron",mockup:"Iron District business website mockup"},
- store:{title:"Online Stores",arTitle:"المتاجر الإلكترونية",text:"Thoughtful storefronts that organize products, support discovery and make the buying journey feel effortless.",arText:"متاجر منظمة تعرض المنتجات، وتسهل اكتشافها، وتجعل رحلة الشراء أكثر سلاسة.",shot:"senioro",mockup:"Senioro online store mockup"}
-};
-function setService(key){
- const item=serviceCopy[key];if(!item)return;
- $$(".service-tab").forEach(b=>{const active=b.dataset.service===key;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active))});
- const title=item.title,text=item.text;
- $("#service-display").innerHTML='<div class="service-visual project-shot shot-'+item.shot+'" role="img" aria-label="'+item.mockup+'"></div><div class="service-description"><h3>'+title+'</h3><p>'+text+'</p></div>';
-}
-$$(".service-tab").forEach(b=>b.addEventListener("click",()=>setService(b.dataset.service)));
+  function openProject(id, trigger) {
+    const project = projects.get(id);
+    if (!project) return;
+    caseTrigger = trigger;
+    caseContent.replaceChildren();
 
-let lastY=window.scrollY;
-addEventListener("scroll",()=>{
- const y=window.scrollY,nav=$(".nav-shell");
- if(y<80)nav.classList.remove("hidden");else if(y>lastY+5)nav.classList.add("hidden");else if(y<lastY-5)nav.classList.remove("hidden");
- lastY=y;
-},{passive:true});
-if("IntersectionObserver"in window&&!reduce){
- const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in-view");io.unobserve(entry.target)}}),{threshold:.12});
- Array.from(document.querySelectorAll(".about-layout,.work-intro,.project-room,.expertise-heading,.services-layout,.tools-block,.contact-content")).forEach(el=>io.observe(el));
-}
-const navTargets=Array.from(document.querySelectorAll(".desktop-nav a")).map(a=>({link:a,section:document.querySelector(a.getAttribute("href"))})).filter(x=>x.section);
-if("IntersectionObserver"in window){
- const navObserver=new IntersectionObserver(entries=>{
-  const current=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-  if(!current)return;
-  navTargets.forEach(x=>x.link.classList.toggle("active",x.section===current.target));
- },{rootMargin:"-30% 0px -55% 0px",threshold:[0,.1,.25,.5]});
- navTargets.forEach(x=>navObserver.observe(x.section));
-}
+    const copy = element("div", "case-copy");
+    const header = element("div", "case-header");
+    const heading = element("div");
+    heading.append(element("p", "eyebrow muted", project.category));
+    const title = element("h2", "", project.title);
+    title.id = "case-title";
+    heading.append(title);
+    const close = element("button", "close-button", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close project details");
+    close.addEventListener("click", () => caseDialog.close());
+    header.append(heading, close);
+    const image = element("img");
+    image.src = project.image;
+    image.alt = project.title + " website screenshot";
+    image.width = 1346;
+    image.height = 760;
+    const toolbar = element("div", "case-toolbar");
+    toolbar.append(header);
+    caseContent.append(toolbar, image);
+
+    copy.append(element("p", "", project.summary));
+    const meta = element("dl", "case-meta");
+    [["Project status", project.status], ["Scope", project.deliverables], ["Approach", project.approach], ["Challenge", project.challenge]].forEach(([label, value]) => {
+      if (!value) return;
+      const group = element("div");
+      group.append(element("dt", "", label), element("dd", "", value));
+      meta.append(group);
+    });
+    copy.append(meta, element("p", "", project.note));
+    if (project.live) {
+      const link = element("a", "case-link", project.live.startsWith("projects/") ? "OPEN PROJECT ↗" : "VISIT WEBSITE ↗");
+      link.href = project.live;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      copy.append(link);
+    } else {
+      copy.append(element("p", "eyebrow muted", "STOREFRONT COMING SOON"));
+    }
+    caseContent.append(copy);
+    caseDialog.showModal();
+    caseDialog.scrollTop = 0;
+    close.focus({ preventScroll: true });
+  }
+
+  const archive = document.querySelector("#archive-grid");
+  ["velturi", "sorella", "northstar", "elsewhere", "playform"].forEach(id => {
+    const project = projects.get(id);
+    if (!project) return;
+    const button = element("button", "archive-card");
+    button.type = "button";
+    button.dataset.project = id;
+    const image = element("img");
+    image.src = project.image;
+    image.alt = "";
+    image.loading = "lazy";
+    image.width = 1366;
+    image.height = 768;
+    button.append(image, element("strong", "", project.title), element("small", "", project.category));
+    archive.append(button);
+  });
+
+  document.querySelector(".work").addEventListener("click", event => {
+    const trigger = event.target.closest("[data-project]");
+    if (trigger) openProject(trigger.dataset.project, trigger);
+  });
+  caseDialog.addEventListener("close", () => {
+    if (caseTrigger) caseTrigger.focus({ preventScroll: true });
+    caseTrigger = null;
+  });
+  [menu, caseDialog].forEach(dialog => {
+    dialog.addEventListener("click", event => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+  });
+
+  const services = [...document.querySelectorAll(".service")];
+  services.forEach(service => {
+    service.addEventListener("toggle", () => {
+      if (service.open) services.filter(other => other !== service).forEach(other => { other.open = false; });
+    });
+  });
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  if ("IntersectionObserver" in window && !reduced.matches) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.animate(
+          [{ opacity: .65, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 420, easing: "cubic-bezier(.2,.7,.2,1)" }
+        );
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll(".feature, .nova-feature, .about-copy, .service-list, .contact h2").forEach(node => observer.observe(node));
+  }
 })();

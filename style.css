@@ -414,3 +414,68 @@ dialog::backdrop { background: #000b; }
   .nova-copy small { font-size: 8px; letter-spacing: .12em; }
   .about-copy .section-kicker { margin-bottom: 15px; }
 }
+
+
+/* Organic glass scroll cue */
+.scroll-cue {
+  right: var(--gutter);
+  bottom: 27px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 46px;
+  padding: 0 12px 0 21px;
+  border: 1px solid rgba(234, 230, 220, .24);
+  border-radius: 48% 52% 44% 56% / 56% 43% 57% 44%;
+  background: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.035));
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 8px 30px rgba(0,0,0,.16);
+  color: rgba(241,238,231,.88);
+  font: 9px/1 var(--mono);
+  letter-spacing: .16em;
+  transition: border-color .3s, background .3s, transform .3s;
+}
+.scroll-cue::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255,255,255,.055);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.scroll-cue:hover {
+  transform: translateY(-3px);
+  border-color: rgba(197,239,55,.55);
+  background: linear-gradient(135deg, rgba(197,239,55,.13), rgba(255,255,255,.045));
+}
+.scroll-cue-label { white-space: nowrap; }
+.scroll-cue .scroll-cue-arrow {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid rgba(197,239,55,.48);
+  border-radius: 50%;
+  color: var(--lime);
+  font: 15px/1 var(--sans);
+  transition: transform .3s, background .3s;
+}
+.scroll-cue:hover .scroll-cue-arrow {
+  transform: translateY(2px);
+  background: rgba(197,239,55,.1);
+}
+@media (max-width: 600px) {
+  .scroll-cue {
+    bottom: 16px;
+    min-height: 40px;
+    padding: 0 9px 0 16px;
+    gap: 11px;
+    font-size: 8px;
+  }
+  .scroll-cue .scroll-cue-arrow { width: 23px; height: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue, .scroll-cue .scroll-cue-arrow { transition: none; }
+}

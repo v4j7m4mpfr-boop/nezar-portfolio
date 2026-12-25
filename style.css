@@ -597,3 +597,45 @@ dialog::backdrop { background: #000b; }
 }
 
 
+
+
+/* Refined footer back-to-top placement */
+.footer > .text-link[href="#home"] {
+  margin-left: auto;
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-size: 8px;
+  letter-spacing: .13em;
+  line-height: 1;
+  color: #b9baaf;
+  transition: color .2s ease;
+}
+.footer > .text-link[href="#home"]:hover {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  color: var(--white);
+}
+.footer > .text-link[href="#home"] span {
+  color: var(--lime);
+  font-size: 11px;
+}
+@media (max-width: 600px) {
+  .footer > .text-link[href="#home"] {
+    margin-left: auto;
+    font-size: 7px;
+    letter-spacing: .11em;
+  }
+}

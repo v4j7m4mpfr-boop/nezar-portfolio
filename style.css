@@ -1098,3 +1098,114 @@ dialog::backdrop { background: #000b; }
 @media (prefers-reduced-motion: reduce) {
   .feature-image, .feature-image img, .feature-caption, .nova-image img { transition: none; }
 }
+
+
+/* Project cards — focus on the card treatment, not the grid proportions */
+.feature-button {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 9px;
+  border: 1px solid rgba(235,238,224,.13);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.012) 48%), #11130f;
+  box-shadow: 0 12px 34px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.055);
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .4s ease, background .4s ease, box-shadow .5s ease;
+  cursor: pointer;
+}
+.feature-button:hover,
+.feature-button:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(197,239,55,.38);
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018) 48%), #141710;
+  box-shadow: 0 22px 48px rgba(0,0,0,.28), 0 0 0 1px rgba(197,239,55,.045), inset 0 1px 0 rgba(255,255,255,.08);
+  outline: none;
+}
+.feature-image,
+.feature-senioro .feature-image,
+.feature-iron .feature-image {
+  width: 100%;
+  aspect-ratio: 1.62;
+  border: 0;
+  border-radius: 11px;
+  clip-path: none;
+  overflow: hidden;
+  background: #20221d;
+}
+.feature-senioro .feature-image { aspect-ratio: 1.38; }
+.feature-iron .feature-image { aspect-ratio: 1.62; }
+.feature-image::after {
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: inherit;
+  box-shadow: none;
+}
+.feature-image::before {
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(5,7,5,.12), transparent 28%, transparent 72%, rgba(5,7,5,.2));
+}
+.feature-caption {
+  flex: 1;
+  width: 100%;
+  padding: 18px 10px 12px;
+  border: 0;
+  gap: 12px;
+}
+.feature-caption small {
+  color: #a5a99a;
+  font-size: 9px;
+  letter-spacing: .17em;
+}
+.feature-caption strong {
+  color: #f0f0e8;
+  font-size: clamp(24px, 2.5vw, 37px);
+  font-weight: 500;
+  letter-spacing: -.06em;
+}
+.feature-senioro .feature-caption strong { font-size: clamp(24px, 2.5vw, 37px); }
+.feature-caption .round-arrow {
+  flex-basis: 40px;
+  width: 40px;
+  height: 40px;
+}
+.feature-button:hover .feature-caption .round-arrow,
+.feature-button:focus-visible .feature-caption .round-arrow {
+  transform: translateY(-2px);
+}
+.nova-feature {
+  border-radius: 18px;
+  border: 1px solid rgba(23,49,51,.13);
+  box-shadow: 0 18px 46px rgba(0,0,0,.12);
+}
+.nova-button {
+  overflow: hidden;
+  border-radius: inherit;
+}
+.nova-image { border-radius: 0 17px 17px 0; }
+.nova-copy { position: relative; }
+.nova-copy::before {
+  content: "04";
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  color: rgba(23,49,51,.3);
+  font: 10px var(--mono);
+  letter-spacing: .12em;
+}
+@media (max-width: 760px) {
+  .feature-button { padding: 7px; border-radius: 15px; }
+  .feature-image,
+  .feature-senioro .feature-image,
+  .feature-iron .feature-image { aspect-ratio: 1.5; border-radius: 9px; }
+  .feature-caption { padding: 15px 8px 9px; }
+  .feature-caption strong,
+  .feature-senioro .feature-caption strong { font-size: 27px; }
+  .feature-caption .round-arrow { flex-basis: 36px; width: 36px; height: 36px; }
+  .nova-feature { border-radius: 15px; }
+  .nova-image { border-radius: 0 0 14px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-button { transition: none; }
+}

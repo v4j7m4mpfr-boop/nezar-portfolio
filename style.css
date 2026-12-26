@@ -2316,3 +2316,12 @@ dialog::backdrop { background: #000b; }
     gap: 16px;
   }
 }
+
+
+/* Navbar — menu sits at the far right; contact CTA removed */
+.site-header .header-actions {
+  transform: none;
+}
+.site-header .header-brand-group {
+  gap: 0;
+}

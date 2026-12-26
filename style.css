@@ -2647,3 +2647,64 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
   }
 }
 
+
+
+/* More Projects — polished archive trigger */
+.archive summary {
+  min-height: 64px;
+  padding: 7px 9px 7px 22px;
+  border: 1px solid rgba(234,230,220,.2);
+  border-radius: 999px;
+  background:
+    linear-gradient(105deg, rgba(255,255,255,.075), rgba(255,255,255,.018) 72%),
+    #11130f;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.16);
+  transition: border-color .25s ease, background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.archive summary:hover,
+.archive[open] summary {
+  border-color: rgba(197,239,55,.5);
+  background:
+    linear-gradient(105deg, rgba(197,239,55,.1), rgba(255,255,255,.025) 72%),
+    #11130f;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 10px 28px rgba(0,0,0,.22);
+  transform: translateY(-2px);
+}
+.archive summary small {
+  margin-left: auto;
+  margin-right: 18px;
+  color: #a4a69a;
+  letter-spacing: .12em;
+}
+.archive-toggle {
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
+  border: 1px solid rgba(197,239,55,.38);
+  border-radius: 50%;
+  background: rgba(197,239,55,.1);
+  transition: background .25s ease, border-color .25s ease, transform .35s ease;
+}
+.archive-toggle::before,
+.archive-toggle::after {
+  left: 14px;
+  width: 14px;
+}
+.archive[open] .archive-toggle {
+  background: var(--lime);
+  border-color: var(--lime);
+  transform: rotate(180deg);
+}
+.archive[open] .archive-toggle::before,
+.archive[open] .archive-toggle::after { background: #10120d; }
+@media (max-width: 600px) {
+  .archive summary {
+    min-height: 58px;
+    padding: 6px 7px 6px 16px;
+    border-radius: 999px;
+  }
+  .archive summary small { margin-right: 10px; font-size: 8px; }
+  .archive-toggle { width: 38px; height: 38px; flex-basis: 38px; }
+  .archive-toggle::before,
+  .archive-toggle::after { left: 12px; }
+}

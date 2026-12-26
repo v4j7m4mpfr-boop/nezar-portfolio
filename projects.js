@@ -49,7 +49,7 @@ window.STUDIO_PROJECTS = [
       "JavaScript",
       "E-commerce"
     ],
-    "live": "",
+    "live": "senioro.html",
     "challenge": "Establish a distinctive identity for a clothing brand built around the senior-year experience.",
     "approach": "A fashion-led direction with a clear brand voice. The public storefront remains intentionally closed until launch.",
     "deliverables": "Brand direction · Coming-soon storefront experience · E-commerce concept",

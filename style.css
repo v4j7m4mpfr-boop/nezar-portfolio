@@ -2767,3 +2767,47 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
 .archive-toggle {
   margin-left: auto;
 }
+
+
+/* NovaDental — match the footprint of the featured project cards */
+.nova-feature {
+  width: calc(50% - clamp(7px, 1vw, 15px));
+  margin-left: auto;
+  margin-right: auto;
+}
+.nova-button {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.nova-image {
+  order: 1;
+  width: 100%;
+  aspect-ratio: 1.62;
+  min-height: 0;
+  border-radius: 10px 10px 0 0;
+}
+.nova-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.nova-copy {
+  order: 2;
+  min-height: 142px;
+  padding: 20px 22px 22px;
+}
+@media (max-width: 760px) {
+  .nova-feature {
+    width: 100%;
+    margin-top: 34px;
+  }
+  .nova-image {
+    aspect-ratio: 1.5;
+    border-radius: 8px 8px 0 0;
+  }
+  .nova-copy {
+    min-height: 0;
+    padding: 18px 17px 20px;
+  }
+}

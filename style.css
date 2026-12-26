@@ -2247,3 +2247,9 @@ dialog::backdrop { background: #000b; }
   .menu-button { width: 37px; height: 37px; }
 }
 
+
+
+/* Navbar — nudge the menu slightly to the right */
+.site-header .header-actions {
+  transform: translateX(5px);
+}

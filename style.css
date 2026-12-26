@@ -2761,3 +2761,9 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
   .archive summary > span:first-child { font-size: 10px; }
   .archive-toggle { flex-basis: 38px; width: 38px; height: 38px; }
 }
+
+
+/* More Projects — keep the plus control at the far right */
+.archive-toggle {
+  margin-left: auto;
+}

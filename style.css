@@ -2402,7 +2402,8 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
   animation: intro-rule-in .85s cubic-bezier(.7,0,.2,1) .65s forwards;
 }
 .studio-intro-caption {
-  align-self: center;
+  align-self: stretch;
+  width: 100%;
   margin-top: 14px;
   color: #d8d6cd;
   font: 9px var(--mono);

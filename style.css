@@ -2247,9 +2247,3 @@ dialog::backdrop { background: #000b; }
   .menu-button { width: 37px; height: 37px; }
 }
 
-
-/* Navbar — move the menu control to the far left edge */
-.site-header .header-actions {
-  order: -1;
-  justify-self: start;
-}

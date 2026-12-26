@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeae2">
+  <meta name="description" content="Senioro — a new chapter is coming soon.">
+  <title>Senioro — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; font-family: "Archivo", Arial, sans-serif; background: #eeeae2; color: #171815; }
+    * { box-sizing: border-box; }
+    body { min-height: 100svh; margin: 0; display: grid; grid-template-rows: auto 1fr auto; padding: 30px clamp(22px, 5vw, 76px) 24px; }
+    .top, .bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .wordmark { font-size: 19px; font-weight: 800; letter-spacing: -.075em; text-decoration: none; color: inherit; }
+    .top-note, .bottom { font-size: 9px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+    main { display: grid; align-content: center; justify-items: center; text-align: center; padding: 70px 0 90px; }
+    .index { display: flex; align-items: center; gap: 12px; margin: 0 0 30px; font-size: 9px; letter-spacing: .2em; font-weight: 600; }
+    .index::before, .index::after { content: ""; width: 34px; height: 1px; background: #a5a398; }
+    h1 { margin: 0; font-size: clamp(76px, 19vw, 230px); line-height: .78; letter-spacing: -.105em; font-weight: 800; }
+    .message { margin: 36px 0 0; font-size: clamp(11px, 1.2vw, 14px); line-height: 1.6; letter-spacing: .23em; font-weight: 600; }
+    .bottom { padding-top: 18px; border-top: 1px solid rgba(23,24,21,.2); color: #66665e; }
+    .back { color: inherit; text-decoration: none; transition: opacity .2s ease; }
+    .back:hover { opacity: .55; }
+    @media (max-width: 520px) { body { padding-top: 22px; } .top-note { font-size: 8px; } .bottom { font-size: 8px; } }
+    @media (prefers-reduced-motion: no-preference) { main { animation: arrive .9s cubic-bezier(.16,1,.3,1) both; } @keyframes arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="index.html" aria-label="Senioro home">SENIORO.</a>
+    <span class="top-note">A NEW CHAPTER</span>
+  </header>
+  <main>
+    <p class="index">THE WAIT IS ALMOST OVER</p>
+    <h1>SOON.</h1>
+    <p class="message">SENIORO IS GETTING READY.<br>THE STOREFRONT WILL BE HERE SOON.</p>
+  </main>
+  <footer class="bottom">
+    <span>© 2026 SENIORO</span>
+    <a class="back" href="index.html">BACK TO NEZAR STUDIO ↗</a>
+  </footer>
+</body>
+</html>

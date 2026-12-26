@@ -687,15 +687,6 @@ dialog::backdrop { background: #000b; }
   position: relative;
   min-width: 0;
 }
-.feature::before {
-  content: "SELECTED PROJECT";
-  position: absolute;
-  top: -21px;
-  left: 2px;
-  color: #77796f;
-  font: 9px/1 var(--mono);
-  letter-spacing: .16em;
-}
 .feature-mj { grid-column: 1 / 8; margin: 0; }
 .feature-senioro { grid-column: 9 / 13; margin: clamp(90px, 12vw, 180px) 0 0; }
 .feature-iron { grid-column: 2 / 7; margin: clamp(-12px, -1vw, 0px) 0 0; }
@@ -2420,4 +2411,403 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .studio-intro { display: none !important; }
   html.intro-pending, html.intro-pending body { overflow: auto; }
+}
+
+
+/* Case study editorial refinement */
+.case-dialog {
+  overflow: auto;
+  border-radius: 3px;
+  box-shadow: 0 28px 90px #0009;
+}
+.case-toolbar {
+  padding-top: 19px;
+  padding-bottom: 18px;
+}
+.case-header .eyebrow { margin: 0; }
+.case-header h2 {
+  margin-top: 9px;
+  font-size: clamp(34px, 5.4vw, 66px);
+  letter-spacing: -.075em;
+}
+.case-copy {
+  padding: clamp(25px, 5vw, 54px);
+}
+.case-kicker {
+  margin: 0 0 17px !important;
+  color: var(--lime) !important;
+  font: 10px/1.2 var(--mono) !important;
+  letter-spacing: .17em;
+}
+.case-copy > .case-lead {
+  max-width: 760px;
+  margin: 0;
+  color: #f0efe7;
+  font-size: clamp(21px, 2.8vw, 32px);
+  line-height: 1.28;
+  letter-spacing: -.045em;
+}
+.case-meta {
+  gap: 0 30px;
+  margin: clamp(27px, 4vw, 42px) 0 24px;
+}
+.case-meta div {
+  min-height: 112px;
+  padding: 15px 0 18px;
+  border-top-color: #41443a;
+}
+.case-meta dt {
+  color: var(--lime);
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.case-meta dd {
+  max-width: 410px;
+  margin-top: 9px;
+  color: #d0d0c7;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 5px 0 25px;
+}
+.case-tags span {
+  padding: 7px 10px;
+  border: 1px solid #3a3d34;
+  border-radius: 999px;
+  color: #c4c5b9;
+  font: 9px/1 var(--mono);
+  letter-spacing: .04em;
+}
+.case-copy > .case-note {
+  max-width: 720px;
+  margin: 0;
+  padding-top: 17px;
+  border-top: 1px solid #34372f;
+  color: #85877c;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.case-copy .case-link {
+  margin-top: 24px;
+  padding: 12px 0;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+@media (max-width: 600px) {
+  .case-toolbar { padding: 13px 18px; }
+  .case-copy { padding: 25px 19px 28px; }
+  .case-copy > .case-lead { font-size: 22px; line-height: 1.35; }
+  .case-meta { grid-template-columns: 1fr; margin-top: 23px; }
+  .case-meta div { min-height: 0; padding: 13px 0 15px; }
+  .case-meta dd { font-size: 13px; }
+  .case-tags { gap: 6px; }
+  .case-tags span { font-size: 8px; }
+}
+
+
+/* Homepage hero — let the architecture breathe behind the navigation */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: 68px;
+  background: linear-gradient(180deg, rgba(9,10,9,.48), rgba(9,10,9,.08));
+  border-bottom: 1px solid rgba(234,230,220,.12);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.hero {
+  min-height: 568px;
+  height: clamp(568px, calc(63vh + 68px), 758px);
+}
+.hero-image {
+  inset: 0 0 0 14%;
+  background-position: center 50%;
+}
+.hero::before {
+  background:
+    linear-gradient(90deg, #090a09 0%, rgba(9,10,9,.94) 20%, rgba(9,10,9,.63) 43%, rgba(9,10,9,.08) 76%),
+    linear-gradient(0deg, #090a09 0%, transparent 25%);
+}
+.hero-inner {
+  padding-top: 102px;
+}
+@media (max-width: 900px) {
+  .hero {
+    min-height: 538px;
+    height: calc(58vh + 58px);
+  }
+  .hero-inner { padding-top: 91px; }
+}
+@media (max-width: 600px) {
+  .site-header {
+    height: 58px;
+    background: linear-gradient(180deg, rgba(9,10,9,.42), rgba(9,10,9,.04));
+    border-bottom-color: rgba(234,230,220,.1);
+  }
+  .hero {
+    min-height: 563px;
+    height: auto;
+  }
+  .hero-image {
+    inset: 0 0 0 5%;
+    background-position: 55% 52%;
+  }
+  .hero::before {
+    background:
+      linear-gradient(90deg, rgba(9,10,9,.94), rgba(9,10,9,.72) 49%, rgba(9,10,9,.12)),
+      linear-gradient(0deg, #090a09 0%, transparent 43%);
+  }
+  .hero-inner { padding: 91px var(--gutter) 68px; }
+}
+
+
+/* Slightly lower the homepage hero photograph */
+.hero-image { background-position: center 44%; }
+@media (max-width: 600px) {
+  .hero-image { background-position: 55% 46%; }
+}
+
+
+/* Place the studio portrait beneath the About copy */
+.about {
+  grid-template-columns: 1fr;
+}
+.about-copy {
+  order: 1;
+}
+.about-photo {
+  order: 2;
+  width: min(100%, 560px);
+  justify-self: center;
+}
+@media (max-width: 600px) {
+  .about-photo {
+    width: 100%;
+  }
+}
+
+/* More Projects — make the archive entry point easier to notice */
+.archive {
+  border: 0;
+  margin-top: clamp(48px, 6vw, 86px);
+}
+.archive summary {
+  min-height: 68px;
+  padding: 0 20px;
+  border: 1px solid rgba(234,230,220,.28);
+  border-radius: 12px;
+  background: linear-gradient(110deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
+  color: #f0efe7;
+  font-size: 10px;
+  letter-spacing: .2em;
+  cursor: pointer;
+  transition: border-color .25s ease, background .25s ease;
+}
+.archive summary:hover,
+.archive[open] summary {
+  border-color: rgba(197,239,55,.48);
+  background: linear-gradient(110deg, rgba(197,239,55,.09), rgba(255,255,255,.025));
+}
+.archive-toggle {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+  border: 1px solid rgba(197,239,55,.42);
+  border-radius: 50%;
+  background: rgba(197,239,55,.08);
+}
+.archive-toggle::before,
+.archive-toggle::after {
+  left: 7px;
+  width: 14px;
+}
+.archive-grid {
+  padding-top: 20px;
+}
+@media (max-width: 600px) {
+  .archive summary {
+    min-height: 60px;
+    padding: 0 15px;
+    font-size: 9px;
+  }
+  .archive-toggle {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+}
+
+
+
+/* More Projects — polished archive trigger */
+.archive summary {
+  min-height: 64px;
+  padding: 7px 9px 7px 22px;
+  border: 1px solid rgba(234,230,220,.2);
+  border-radius: 999px;
+  background:
+    linear-gradient(105deg, rgba(255,255,255,.075), rgba(255,255,255,.018) 72%),
+    #11130f;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.16);
+  transition: border-color .25s ease, background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.archive summary:hover,
+.archive[open] summary {
+  border-color: rgba(197,239,55,.5);
+  background:
+    linear-gradient(105deg, rgba(197,239,55,.1), rgba(255,255,255,.025) 72%),
+    #11130f;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 10px 28px rgba(0,0,0,.22);
+  transform: translateY(-2px);
+}
+.archive summary small {
+  margin-left: auto;
+  margin-right: 18px;
+  color: #a4a69a;
+  letter-spacing: .12em;
+}
+.archive-toggle {
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
+  border: 1px solid rgba(197,239,55,.38);
+  border-radius: 50%;
+  background: rgba(197,239,55,.1);
+  transition: background .25s ease, border-color .25s ease, transform .35s ease;
+}
+.archive-toggle::before,
+.archive-toggle::after {
+  left: 14px;
+  width: 14px;
+}
+.archive[open] .archive-toggle {
+  background: var(--lime);
+  border-color: var(--lime);
+  transform: rotate(180deg);
+}
+.archive[open] .archive-toggle::before,
+.archive[open] .archive-toggle::after { background: #10120d; }
+@media (max-width: 600px) {
+  .archive summary {
+    min-height: 58px;
+    padding: 6px 7px 6px 16px;
+    border-radius: 999px;
+  }
+  .archive summary small { margin-right: 10px; font-size: 8px; }
+  .archive-toggle { width: 38px; height: 38px; flex-basis: 38px; }
+  .archive-toggle::before,
+  .archive-toggle::after { left: 12px; }
+}
+
+
+/* More Projects — clearer label and perfectly centered plus/minus */
+.archive summary {
+  justify-content: flex-start;
+  gap: 14px;
+  border-color: rgba(234,230,220,.32);
+  background:
+    linear-gradient(105deg, rgba(255,255,255,.105), rgba(255,255,255,.025) 78%),
+    #11130f;
+}
+.archive summary > span:first-child {
+  color: #f5f3eb;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .22em;
+}
+.archive summary small { margin-left: auto; }
+.archive-toggle {
+  position: relative;
+  display: block;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+}
+.archive-toggle::before,
+.archive-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1px;
+  margin: 0;
+  background: var(--lime);
+  transform: translate(-50%, -50%);
+}
+.archive-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.archive[open] .archive-toggle::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(0);
+}
+.archive[open] .archive-toggle::before {
+  background: #10120d;
+}
+@media (max-width: 600px) {
+  .archive summary { gap: 10px; }
+  .archive summary > span:first-child { font-size: 10px; }
+  .archive-toggle { flex-basis: 38px; width: 38px; height: 38px; }
+}
+
+
+/* More Projects — keep the plus control at the far right */
+.archive-toggle {
+  margin-left: auto;
+}
+
+
+/* NovaDental — match the footprint of the featured project cards */
+.nova-feature {
+  width: calc(50% - clamp(7px, 1vw, 15px));
+  margin-left: auto;
+  margin-right: auto;
+}
+.nova-button {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.nova-image {
+  order: 1;
+  width: 100%;
+  aspect-ratio: 1.62;
+  min-height: 0;
+  border-radius: 10px 10px 0 0;
+}
+.nova-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.nova-copy {
+  order: 2;
+  min-height: 142px;
+  padding: 20px 22px 22px;
+}
+@media (max-width: 760px) {
+  .nova-feature {
+    width: 100%;
+    margin-top: 34px;
+  }
+  .nova-image {
+    aspect-ratio: 1.5;
+    border-radius: 8px 8px 0 0;
+  }
+  .nova-copy {
+    min-height: 0;
+    padding: 18px 17px 20px;
+  }
 }

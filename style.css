@@ -2327,12 +2327,15 @@ dialog::backdrop { background: #000b; }
 }
 
 
-/* Navbar — push the menu control much closer to the right edge */
+/* Navbar — pin the menu control to the far right edge */
+.site-header { position: sticky; }
 .site-header .header-actions {
-  transform: translateX(64px);
+  position: absolute;
+  right: 12px;
+  transform: none;
 }
 @media (max-width: 760px) {
   .site-header .header-actions {
-    transform: translateX(18px);
+    right: 9px;
   }
 }

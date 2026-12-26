@@ -2583,3 +2583,22 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
 @media (max-width: 600px) {
   .hero-image { background-position: 55% 46%; }
 }
+
+
+/* Place the studio portrait beneath the About copy */
+.about {
+  grid-template-columns: 1fr;
+}
+.about-copy {
+  order: 1;
+}
+.about-photo {
+  order: 2;
+  width: min(100%, 560px);
+  justify-self: center;
+}
+@media (max-width: 600px) {
+  .about-photo {
+    width: 100%;
+  }
+}

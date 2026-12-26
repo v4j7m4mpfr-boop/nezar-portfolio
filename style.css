@@ -687,15 +687,6 @@ dialog::backdrop { background: #000b; }
   position: relative;
   min-width: 0;
 }
-.feature::before {
-  content: "SELECTED PROJECT";
-  position: absolute;
-  top: -21px;
-  left: 2px;
-  color: #77796f;
-  font: 9px/1 var(--mono);
-  letter-spacing: .16em;
-}
 .feature-mj { grid-column: 1 / 8; margin: 0; }
 .feature-senioro { grid-column: 9 / 13; margin: clamp(90px, 12vw, 180px) 0 0; }
 .feature-iron { grid-column: 2 / 7; margin: clamp(-12px, -1vw, 0px) 0 0; }

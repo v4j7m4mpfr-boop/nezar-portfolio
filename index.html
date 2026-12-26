@@ -21,8 +21,17 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
-    <a class="site-brand" href="#home">NEZAR <span>WEB STUDIO</span><i aria-hidden="true"></i></a>
-    <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="menu-dialog">MENU <span aria-hidden="true"></span></button>
+    <a class="site-brand" href="#home" aria-label="Nezar Web Studio home">NEZAR<span class="brand-dot">.</span></a>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="#home">Home</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-contact" href="#contact">LET’S TALK <span aria-hidden="true">↗</span></a>
+      <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="menu-dialog" aria-label="Open full navigation"><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
   </header>
 
   <main id="main">
@@ -133,10 +142,18 @@
   </footer>
 
   <dialog class="menu-dialog" id="menu-dialog" aria-label="Site navigation">
-    <div class="dialog-top"><span class="eyebrow">NEZAR WEB STUDIO</span><button class="close-button" type="button" data-close aria-label="Close menu">×</button></div>
-    <nav aria-label="Main navigation">
-      <a href="#home"><small>01</small> Home</a><a href="#about"><small>02</small> About</a><a href="#work"><small>03</small> Selected work</a><a href="#services"><small>04</small> Services</a><a href="#contact"><small>05</small> Contact</a>
-    </nav>
+    <div class="menu-dialog-inner">
+      <div class="dialog-top"><a class="dialog-brand" href="#home">NEZAR<span>.</span></a><span class="eyebrow">NAVIGATION / 2026</span><button class="close-button" type="button" data-close aria-label="Close menu">×</button></div>
+      <p class="menu-kicker">A DIGITAL SPACE, BUILT WITH INTENTION.</p>
+      <nav aria-label="Full screen navigation">
+        <a href="#home"><small>01</small><span>Home</span><i>↗</i></a>
+        <a href="#work"><small>02</small><span>Selected Work</span><i>↗</i></a>
+        <a href="#about"><small>03</small><span>About</span><i>↗</i></a>
+        <a href="#services"><small>04</small><span>Services</span><i>↗</i></a>
+        <a href="#contact"><small>05</small><span>Contact</span><i>↗</i></a>
+      </nav>
+      <div class="menu-dialog-bottom"><span>INDEPENDENT WEB DEVELOPER</span><span>ALEXANDRIA · EGYPT</span></div>
+    </div>
   </dialog>
   <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-title">
     <div class="case-content" id="case-content"></div>

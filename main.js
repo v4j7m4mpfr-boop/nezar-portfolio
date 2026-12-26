@@ -1,5 +1,18 @@
 (() => {
   "use strict";
+  const intro = document.querySelector("#studio-intro");
+  if (document.documentElement.classList.contains("intro-pending") && intro) {
+    try { sessionStorage.setItem("nezar-intro-seen", "1"); } catch (_) {}
+    window.setTimeout(() => {
+      intro.classList.add("is-leaving");
+      window.setTimeout(() => {
+        intro.remove();
+        document.documentElement.classList.remove("intro-pending");
+      }, 850);
+    }, 2350);
+  } else if (intro) {
+    intro.remove();
+  }
   const menu = document.querySelector("#menu-dialog");
   const menuButton = document.querySelector(".menu-button");
   const caseDialog = document.querySelector("#case-dialog");

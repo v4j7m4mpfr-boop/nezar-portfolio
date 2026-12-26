@@ -2327,7 +2327,12 @@ dialog::backdrop { background: #000b; }
 }
 
 
-/* Navbar — move the menu control noticeably closer to the right edge */
+/* Navbar — push the menu control much closer to the right edge */
 .site-header .header-actions {
-  transform: translateX(32px);
+  transform: translateX(64px);
+}
+@media (max-width: 760px) {
+  .site-header .header-actions {
+    transform: translateX(18px);
+  }
 }

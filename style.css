@@ -2421,3 +2421,99 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
   .studio-intro { display: none !important; }
   html.intro-pending, html.intro-pending body { overflow: auto; }
 }
+
+
+/* Case study editorial refinement */
+.case-dialog {
+  overflow: auto;
+  border-radius: 3px;
+  box-shadow: 0 28px 90px #0009;
+}
+.case-toolbar {
+  padding-top: 19px;
+  padding-bottom: 18px;
+}
+.case-header .eyebrow { margin: 0; }
+.case-header h2 {
+  margin-top: 9px;
+  font-size: clamp(34px, 5.4vw, 66px);
+  letter-spacing: -.075em;
+}
+.case-copy {
+  padding: clamp(25px, 5vw, 54px);
+}
+.case-kicker {
+  margin: 0 0 17px !important;
+  color: var(--lime) !important;
+  font: 10px/1.2 var(--mono) !important;
+  letter-spacing: .17em;
+}
+.case-copy > .case-lead {
+  max-width: 760px;
+  margin: 0;
+  color: #f0efe7;
+  font-size: clamp(21px, 2.8vw, 32px);
+  line-height: 1.28;
+  letter-spacing: -.045em;
+}
+.case-meta {
+  gap: 0 30px;
+  margin: clamp(27px, 4vw, 42px) 0 24px;
+}
+.case-meta div {
+  min-height: 112px;
+  padding: 15px 0 18px;
+  border-top-color: #41443a;
+}
+.case-meta dt {
+  color: var(--lime);
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.case-meta dd {
+  max-width: 410px;
+  margin-top: 9px;
+  color: #d0d0c7;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 5px 0 25px;
+}
+.case-tags span {
+  padding: 7px 10px;
+  border: 1px solid #3a3d34;
+  border-radius: 999px;
+  color: #c4c5b9;
+  font: 9px/1 var(--mono);
+  letter-spacing: .04em;
+}
+.case-copy > .case-note {
+  max-width: 720px;
+  margin: 0;
+  padding-top: 17px;
+  border-top: 1px solid #34372f;
+  color: #85877c;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.case-copy .case-link {
+  margin-top: 24px;
+  padding: 12px 0;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+@media (max-width: 600px) {
+  .case-toolbar { padding: 13px 18px; }
+  .case-copy { padding: 25px 19px 28px; }
+  .case-copy > .case-lead { font-size: 22px; line-height: 1.35; }
+  .case-meta { grid-template-columns: 1fr; margin-top: 23px; }
+  .case-meta div { min-height: 0; padding: 13px 0 15px; }
+  .case-meta dd { font-size: 13px; }
+  .case-tags { gap: 6px; }
+  .case-tags span { font-size: 8px; }
+}

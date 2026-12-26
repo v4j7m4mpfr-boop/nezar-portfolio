@@ -2576,3 +2576,10 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
   }
   .hero-inner { padding: 91px var(--gutter) 68px; }
 }
+
+
+/* Slightly lower the homepage hero photograph */
+.hero-image { background-position: center 44%; }
+@media (max-width: 600px) {
+  .hero-image { background-position: 55% 46%; }
+}

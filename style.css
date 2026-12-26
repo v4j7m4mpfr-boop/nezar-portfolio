@@ -2302,3 +2302,17 @@ dialog::backdrop { background: #000b; }
     border-radius: 11px;
   }
 }
+
+
+/* Navbar — give the brand and controls a little more breathing room */
+.site-header .header-brand-group {
+  gap: clamp(22px, 2.5vw, 34px);
+}
+.site-header .header-actions {
+  transform: translateX(8px);
+}
+@media (max-width: 760px) {
+  .site-header .header-brand-group {
+    gap: 16px;
+  }
+}

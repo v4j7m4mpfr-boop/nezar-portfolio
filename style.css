@@ -2708,3 +2708,56 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
   .archive-toggle::before,
   .archive-toggle::after { left: 12px; }
 }
+
+
+/* More Projects — clearer label and perfectly centered plus/minus */
+.archive summary {
+  justify-content: flex-start;
+  gap: 14px;
+  border-color: rgba(234,230,220,.32);
+  background:
+    linear-gradient(105deg, rgba(255,255,255,.105), rgba(255,255,255,.025) 78%),
+    #11130f;
+}
+.archive summary > span:first-child {
+  color: #f5f3eb;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .22em;
+}
+.archive summary small { margin-left: auto; }
+.archive-toggle {
+  position: relative;
+  display: block;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+}
+.archive-toggle::before,
+.archive-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1px;
+  margin: 0;
+  background: var(--lime);
+  transform: translate(-50%, -50%);
+}
+.archive-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.archive[open] .archive-toggle::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(0);
+}
+.archive[open] .archive-toggle::before {
+  background: #10120d;
+}
+@media (max-width: 600px) {
+  .archive summary { gap: 10px; }
+  .archive summary > span:first-child { font-size: 10px; }
+  .archive-toggle { flex-basis: 38px; width: 38px; height: 38px; }
+}

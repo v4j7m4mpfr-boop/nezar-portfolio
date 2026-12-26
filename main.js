@@ -66,15 +66,18 @@
     toolbar.append(header);
     caseContent.append(toolbar, image);
 
-    copy.append(element("p", "", project.summary));
+    copy.append(element("p", "eyebrow muted case-kicker", "PROJECT / " + project.id.toUpperCase()));
+    copy.append(element("p", "case-lead", project.summary));
     const meta = element("dl", "case-meta");
-    [["Project status", project.status], ["Scope", project.deliverables], ["Approach", project.approach], ["Challenge", project.challenge]].forEach(([label, value]) => {
+    [["The brief", project.challenge], ["The direction", project.approach], ["Scope", project.deliverables], ["Status", project.status]].forEach(([label, value]) => {
       if (!value) return;
       const group = element("div");
       group.append(element("dt", "", label), element("dd", "", value));
       meta.append(group);
     });
-    copy.append(meta, element("p", "", project.note));
+    const tags = element("div", "case-tags");
+    (project.tags || []).forEach(tag => tags.append(element("span", "", tag)));
+    copy.append(meta, tags, element("p", "case-note", project.note));
     if (project.live) {
       const link = element("a", "case-link", project.live.startsWith("projects/") ? "OPEN PROJECT" : "VISIT WEBSITE");
       link.href = project.live;

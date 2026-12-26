@@ -2325,3 +2325,9 @@ dialog::backdrop { background: #000b; }
 .site-header .header-brand-group {
   gap: 0;
 }
+
+
+/* Navbar — nudge the menu control farther right */
+.site-header .header-actions {
+  transform: translateX(14px);
+}

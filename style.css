@@ -2135,3 +2135,46 @@ dialog::backdrop { background: #000b; }
 @media (prefers-reduced-motion: reduce) {
   .site-header *, .menu-dialog, .menu-dialog * { transition: none !important; }
 }
+
+
+/* Refined CTA separation */
+.header-actions { gap: 15px; }
+.header-contact {
+  min-height: 39px;
+  gap: 17px;
+  padding: 0 10px 0 17px;
+  border-color: rgba(235,232,220,.2);
+  background: rgba(255,255,255,.055);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+.header-contact span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--lime);
+  color: #10120d;
+  font-size: 13px;
+}
+.header-contact:hover {
+  border-color: rgba(197,239,55,.65);
+  background: rgba(197,239,55,.12);
+  color: #fff;
+}
+.header-contact:hover span { background: #e2ff75; color: #10120d; }
+.menu-button {
+  width: 42px;
+  height: 42px;
+  margin-left: 1px;
+  background: rgba(255,255,255,.065);
+  border-color: rgba(235,232,220,.24);
+}
+@media (max-width: 760px) {
+  .header-actions { gap: 10px; }
+  .header-contact { min-height: 35px; gap: 10px; padding: 0 8px 0 12px; }
+  .header-contact span { width: 22px; height: 22px; }
+  .menu-button { width: 37px; height: 37px; }
+}

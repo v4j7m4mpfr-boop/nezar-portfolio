@@ -39,6 +39,25 @@ window.STUDIO_PROJECTS = [
     "image": "assets/work/nova.webp"
   },
   {
+    "id": "iron",
+    "title": "Iron District",
+    "category": "FITNESS / BUSINESS WEBSITE",
+    "summary": "A bold digital experience for a strength-focused gym, combining an assertive visual identity with clear membership and training information.",
+    "note": "An independent website concept. Gym details, testimonials, coaches and membership prices are illustrative.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Responsive design"
+    ],
+    "live": "https://v4j7m4mpfr-boop.github.io/iron-district/",
+    "challenge": "Give a strength-focused gym concept a digital presence with the same direct, disciplined character as its identity.",
+    "approach": "High-contrast typography, assertive messaging and a structure built around membership and training information.",
+    "deliverables": "Responsive business-website concept · Brand-led UI · Frontend interactions",
+    "status": "Independent concept project",
+    "image": "assets/work/iron.webp"
+  },
+  {
     "id": "senioro",
     "title": "Senioro",
     "category": "APPAREL / BRAND & STOREFRONT",

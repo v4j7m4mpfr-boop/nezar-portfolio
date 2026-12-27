@@ -1,6 +1,26 @@
 /* Project information and original website screenshots. */
 window.STUDIO_PROJECTS = [
   {
+    "id": "masera",
+    "title": "Masera",
+    "category": "FASHION / E-COMMERCE",
+    "summary": "A distinctive fashion storefront for Masera, bringing its embroidered streetwear collection into a polished, responsive shopping experience.",
+    "note": "A live website developed for the Masera brand. Product selection includes colour and size options, with orders directed through WhatsApp. Free shipping is offered throughout Alexandria.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Responsive design",
+      "WhatsApp ordering"
+    ],
+    "live": "https://masera-website.pages.dev/",
+    "challenge": "Build a digital storefront that gives Masera a recognisable online identity while making the collection and ordering process easy to explore.",
+    "approach": "A dark, editorial visual direction, responsive layouts, focused product details and a direct WhatsApp order journey.",
+    "deliverables": "Brand storefront · Responsive website · Product selection · WhatsApp ordering",
+    "status": "Live brand website",
+    "image": "https://masera-website.pages.dev/images/hero.webp"
+  },
+  {
     "id": "novadental",
     "title": "NovaDental",
     "category": "HEALTHCARE / LANDING PAGE",

@@ -2811,3 +2811,46 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
     padding: 18px 17px 20px;
   }
 }
+
+
+/* Selected work — consistent project card system */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  column-gap: clamp(16px, 2.2vw, 32px);
+  row-gap: clamp(22px, 3vw, 42px);
+}
+.feature-grid .feature {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  min-width: 0;
+  height: 100%;
+  margin: 0 !important;
+}
+.feature-grid .feature-button {
+  height: 100%;
+}
+.feature-grid .feature .feature-image {
+  width: 100%;
+  aspect-ratio: 1.62;
+}
+.feature-grid .feature .feature-caption {
+  min-height: 88px;
+  align-items: center;
+}
+.feature-grid .feature .feature-caption strong {
+  font-size: clamp(24px, 2.5vw, 37px);
+}
+@media (max-width: 600px) {
+  .feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 22px;
+  }
+  .feature-grid .feature .feature-image {
+    aspect-ratio: 1.62;
+  }
+  .feature-grid .feature .feature-caption {
+    min-height: 78px;
+  }
+}
